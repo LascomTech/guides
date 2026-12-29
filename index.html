@@ -73,7 +73,7 @@
   }
 
   *{box-sizing:border-box;}
-  html,body{direction:rtl;}
+  
   body{
     margin:0;
     background:var(--bg);
@@ -140,7 +140,7 @@
   .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px;}
   .card{
     background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);
-    padding:18px;box-shadow:var(--shadow);cursor:pointer;text-align:right;
+    padding:18px;box-shadow:var(--shadow);cursor:pointer;text-align:start;
     display:flex;flex-direction:column;gap:12px;transition:transform .15s ease, box-shadow .15s ease;
   }
   @media (prefers-reduced-motion:no-preference){.card{transition:transform .15s ease, box-shadow .15s ease;}}
@@ -277,7 +277,7 @@
   table.data{width:100%;border-collapse:collapse;font-size:13.8px;min-width:520px;}
   table.data th{
     background:var(--surface-alt);color:var(--text-dim);font-size:12px;font-weight:700;
-    text-transform:uppercase;letter-spacing:.3px;text-align:right;padding:10px 13px;border-bottom:1px solid var(--border);
+    text-transform:uppercase;letter-spacing:.3px;text-align:start;padding:10px 13px;border-bottom:1px solid var(--border);
     position:sticky;top:0;
   }
   table.data td{padding:11px 13px;border-bottom:1px solid var(--border);vertical-align:top;color:var(--text);}
@@ -324,7 +324,7 @@
   .hits{margin-top:26px;}
   .hits h2{font-size:15px;color:var(--text-dim);font-weight:600;margin-bottom:10px;}
   .hitlist{display:flex;flex-direction:column;gap:8px;}
-  .hit{display:block;width:100%;text-align:right;background:var(--surface);border:1px solid var(--border);border-radius:11px;padding:11px 14px;cursor:pointer;color:var(--text);font-size:14px;}
+  .hit{display:block;width:100%;text-align:start;background:var(--surface);border:1px solid var(--border);border-radius:11px;padding:11px 14px;cursor:pointer;color:var(--text);font-size:14px;}
   .hit:hover,.hit:focus-visible{border-color:var(--brand-2);outline:none;}
   .hit .hg{font-size:12px;font-weight:700;color:var(--brand-2);letter-spacing:.3px;}
   .hit .ht{font-family:var(--font-display);font-weight:700;font-size:15px;margin:1px 0 3px;}
@@ -343,6 +343,19 @@
     .quicknav::-webkit-scrollbar{display:none;}
     table.data{min-width:460px;}
   }
+
+  /* ---------- languages ---------- */
+  .langs{display:inline-flex;margin-inline-start:auto;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.18);border-radius:999px;padding:3px;direction:ltr;flex-shrink:0;}
+  .langs button{border:0;background:transparent;color:#DDF1F2;font:700 13px/1 var(--font-body);min-width:38px;height:32px;padding:0 9px;border-radius:999px;cursor:pointer;}
+  .langs button[aria-pressed="true"]{background:#fff;color:#0E2224;}
+  .langs button:focus-visible{outline:2px solid var(--accent);outline-offset:1px;}
+  [dir="ltr"] .card .go svg{transform:none;}
+  [dir="ltr"] .kc.var{direction:ltr;}
+  .status-pill.he{background:var(--warn-bg);color:var(--warn);}
+  .nolang{background:var(--warn-bg);border-radius:11px;padding:11px 14px;margin:0 0 18px;font-size:14px;}
+  .check-row .more{display:inline-block;margin-inline-start:31px;margin-top:4px;font-size:12.5px;font-weight:600;color:var(--brand-2);}
+  #guide-pima-force-manager .path{white-space:normal;display:inline;-webkit-box-decoration-break:clone;box-decoration-break:clone;}
+  @media (max-width:560px){.brandmark .sub{display:none;}.homebtn{padding:9px 11px;font-size:0;gap:0;}.homebtn svg{width:17px;height:17px;}.topbar{gap:10px;padding-inline:14px;}}
 </style>
 
 <script>document.documentElement.setAttribute('dir','rtl');document.documentElement.setAttribute('lang','he');</script>
@@ -380,9 +393,10 @@
   <div class="topbar">
     <a href="#" class="brandmark" id="logoLink">
       <span class="logochip"><img class="logoimg" src="data:image/png;base64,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" alt="LasCom Technology Solutions"></span>
-      <span class="sub">מדריכי טכנאי</span>
+      <span class="sub" data-ui="sub">מדריכי טכנאי</span>
     </a>
-    <a href="#" class="homebtn" id="homeBtn" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 11.5 12 4l8 7.5"/><path d="M6 10v9h5v-5h2v5h5v-9"/></svg>למסך הראשי</a>
+    <a href="#" class="homebtn" id="homeBtn" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 11.5 12 4l8 7.5"/><path d="M6 10v9h5v-5h2v5h5v-9"/></svg><span data-ui="home">למסך הראשי</span></a>
+    <div class="langs" role="group" aria-label="Language / שפה / Langue"><button type="button" data-lang="he" lang="he" title="עברית">עב</button><button type="button" data-lang="en" lang="en" title="English">EN</button><button type="button" data-lang="fr" lang="fr" title="Français">FR</button></div>
   </div>
 </header>
 
@@ -390,18 +404,18 @@
   
   <section id="view-home" class="wrap">
     <div class="hero">
-      <h1>מדריכי טכנאי — הפעלה ראשונית ופתרון תקלות</h1>
-      <p>בחרו מערכת כדי לקבל מדריך מקוצר: חיבור והפעלה ראשונית, קודים חשובים, ואבחון תקלות בסיסי בשטח. המדריך המלא של היצרן נשאר הכתובת לתקלות מורכבות.</p>
+      <h1 data-ui="h1">מדריכי טכנאי — הפעלה ראשונית ופתרון תקלות</h1>
+      <p data-ui="intro">בחרו מערכת כדי לקבל מדריך מקוצר: חיבור והפעלה ראשונית, קודים חשובים, ואבחון תקלות בסיסי בשטח. המדריך המלא של היצרן נשאר הכתובת לתקלות מורכבות.</p>
     </div>
 
     <label class="search">
       <svg><use href="#i-search"/></svg>
-      <input id="homeSearch" type="text" placeholder="חיפוש מערכת, יצרן או נושא — לדוגמה: BUS, חבלה, מנעול…" autocomplete="off">
+      <input id="homeSearch" data-uip="ph" type="text" placeholder="חיפוש מערכת, יצרן או נושא — לדוגמה: BUS, חבלה, מנעול…" autocomplete="off">
     </label>
 
     <div class="grid" id="productGrid"></div>
-    <p class="empty" id="emptyState">לא נמצאו מערכת או נושא התואמים לחיפוש.</p>
-    <div class="hits" id="topicHits" hidden><h2 id="topicHitsTitle">נושאים במדריכים</h2><div class="hitlist" id="topicHitList"></div></div>
+    <p class="empty" id="emptyState" data-ui="empty">לא נמצאו מערכת או נושא התואמים לחיפוש.</p>
+    <div class="hits" id="topicHits" hidden><h2 id="topicHitsTitle" data-ui="topics">נושאים במדריכים</h2><div class="hitlist" id="topicHitList"></div></div>
   </section>
 
   
@@ -670,7 +684,7 @@
         <div>מדריך לטכנאי LasCom Technology Solutions · מבוסס על מדריך התכנות הרשמי של PIMA ל-FORCE ו-VISION (מהדורה D4, מרץ 2024)</div>
         <div>לתקלות שאינן מכוסות כאן — מדריך התכנות המלא של PIMA, או מוקד החברה: 09-9699411</div>
       </div>
-    <div>© LasCom Technology Solutions · אין להעתיק או להפיץ ללא אישור</div></footer>
+    <div data-ui="copy">© LasCom Technology Solutions · אין להעתיק או להפיץ ללא אישור</div></footer>
   </section>
   
   <section id="guide-tador-tad611" class="wrap guide" hidden>
@@ -926,7 +940,7 @@
         <div>מדריך לטכנאי LasCom Technology Solutions · מבוסס על הוראות ההתקנה של TADOR ל-TAD-611</div>
         <div>לנושאים שאינם מכוסים כאן — הוראות ההתקנה המלאות, או תמיכת תדאור</div>
       </div>
-    <div>© LasCom Technology Solutions · אין להעתיק או להפיץ ללא אישור</div></footer>
+    <div data-ui="copy">© LasCom Technology Solutions · אין להעתיק או להפיץ ללא אישור</div></footer>
   </section>
   
   <section id="guide-tf501" class="wrap guide" hidden>
@@ -1275,7 +1289,7 @@
         <div>מדריך לטכנאי LasCom Technology Solutions · מבוסס על דף ההוראות בעברית ודף סדר החיווט של TF501</div>
         <div>חלק מהדף לא נראה בצילום — סעיפים שלא אומתו מסומנים בגוף המדריך</div>
       </div>
-    <div>© LasCom Technology Solutions · אין להעתיק או להפיץ ללא אישור</div></footer>
+    <div data-ui="copy">© LasCom Technology Solutions · אין להעתיק או להפיץ ללא אישור</div></footer>
   </section>
   
   <section id="guide-risco-lightsys" class="wrap guide" hidden>
@@ -1771,412 +1785,381 @@
         <div>מדריך לטכנאי LasCom Technology Solutions · מבוסס על <a href="https://www.security-systems.nl/wp-content/uploads/downloads/5IN2932-D-LightSYS-Plus-Installer-Manual-EN-WEB_manuals.pdf">LightSYS Plus Installation and Programming Manual</a> (5IN2932 D, 04/2022) ו-<a href="https://manuals.plus/m/84aa0a0479a2b0f22635c2dbf63f94cc7c00b52fa07fdd6c56c690fec58ffcb4">ProSYS Plus Installation and Programming Manual</a> (5IN2413 F, 04/2021)</div>
         <div>לנושאים שאינם מכוסים כאן: המדריך המלא של RISCO או תמיכת RISCO</div>
       </div>
-    <div>© LasCom Technology Solutions · אין להעתיק או להפיץ ללא אישור</div></footer>
+    <div data-ui="copy">© LasCom Technology Solutions · אין להעתיק או להפיץ ללא אישור</div></footer>
   </section>
 
   
   <section id="guide-pima-force-manager" class="wrap guide" hidden>
-    <div class="guide-head">
-      <div class="crumb">מדריכי טכנאי / תוכנות הגדרה</div>
-      <h1>PIMA FORCE Manager — מדריך טכנאי</h1>
-      <div class="meta">
-        <span class="tag">תוכנת Upload/Download ל-FORCE ו-VISION</span>
-        <span class="tag">חיבור ברשת ובענן פימא</span>
-        <span class="tag">Windows 7 / 10</span>
-      </div>
-    </div>
+<div class="guide-head"><div class="crumb" data-t="367">מדריכי טכנאי / תוכנות הגדרה</div><h1 data-t="368">PIMA FORCE Manager — מדריך טכנאי</h1><div class="meta"><span class="tag" data-t="369">תוכנת Upload/Download ל-FORCE ו-VISION</span><span class="tag" data-t="370">חיבור ברשת ובענן פימא</span><span class="tag">Windows 7 / 10</span></div></div>
+<nav class="quicknav" aria-label="ניווט מהיר">
+<a class="chip" data-jump="fm-about" data-t="26">מה התוכנה עושה</a>
+<a class="chip" data-jump="fm-install" data-t="75">התקנה ומסכים</a>
+<a class="chip" data-jump="fm-codes" data-t="102">קודים</a>
+<a class="chip" data-jump="fm-settings" data-t="149">הגדרות התוכנה</a>
+<a class="chip" data-jump="fm-panel" data-t="192">הכנה ברכזת</a>
+<a class="chip" data-jump="fm-net" data-t="210">חיבור ברשת</a>
+<a class="chip" data-jump="fm-cloud" data-t="227">חיבור בענן</a>
+<a class="chip" data-jump="fm-work" data-t="267">קריאה וכתיבה</a>
+<a class="chip" data-jump="fm-flow" data-t="296">הפעלה ראשונית</a>
+<a class="chip" data-jump="fm-diag" data-t="323">אבחון ושדרוג</a>
+<a class="chip" data-jump="fm-faults" data-t="364">תקלות</a>
+</nav>
+<label class="fieldsearch"><svg><use href="#i-search"/></svg><input id="fmSearch" type="text" data-tp="366" placeholder="חיפוש בתקלות, בקודים ובהגדרות — לדוגמה: פורט, צימוד, קוד הטענה…" autocomplete="off"><span class="count" id="fmSearchCount"></span></label>
+<details class="section" id="fm-about" open>
+<summary><span class="sicon"><svg><use href="#i-status"/></svg></span><span class="stitle" data-t="27">מה התוכנה עושה ואיך היא עובדת</span><span class="chev"><svg><use href="#i-chev"/></svg></span></summary>
+<div class="sbody">
+<p data-t="1">FORCE Manager היא תוכנת Upload/Download של פימא למערכות FORCE ו-VISION. איתה הטכנאי:</p>
+<ul>
+<li data-t="2">קורא וכותב את הגדרות המערכת – הכול או פרמטרים נבחרים</li>
+<li data-t="3">קורא את מצב המערכת ואת יומן האירועים (עד 250 אירועים)</li>
+<li data-t="4">מעדכן את שעון המערכת ומשדרג קושחה</li>
+<li data-t="5">מנהל חשבונות לקוחות, מייצא ומייבא אותם</li>
+</ul>
+<div class="callout warn"><svg><use href="#i-warn"/></svg><div data-t="6"><b>החיבור תמיד יוצא מהרכזת.</b> מטעמי אבטחה, התוכנה לא יכולה "לחייג" לרכזת. ברשת היא ממתינה ("לחץ והמתן לחיבור"), והרכזת מתחברת אליה. דרך ענן פימא אפשר להתחבר ביוזמת התוכנה, אבל רק אחרי צימוד ובאישור המשתמש הראשי.</div></div>
+<h4 data-t="7">באיזו דרך להתחבר?</h4>
+<div class="tblwrap"><table class="data" style="min-width:0" id="fmWayTable"><thead><tr><th style="width:26%" data-t="8">מצב</th><th data-t="9">מה עדיף</th></tr></thead><tbody>
+<tr><td data-t="10">אין גישה לראוטר של המשרד</td><td data-t="11"><b>ענן פימא.</b> לא צריך לפתוח או להפנות פורטים. צריך צימוד חד-פעמי עם הלקוח</td></tr>
+<tr><td data-t="12">יש כתובת קבועה במשרד ופורט מופנה</td><td data-t="13"><b>רשת.</b> הלקוח לוחץ "התחבר" והרכזת מגיעה למחשב שלכם</td></tr>
+</tbody></table></div>
+<h4 data-t="14">דרישות והורדה</h4>
+<div class="tblwrap"><table class="data" style="min-width:0"><thead><tr><th style="width:30%" data-t="15">נושא</th><th data-t="16">פרט</th></tr></thead><tbody>
+<tr><td data-t="17">מערכת הפעלה</td><td data-t="18">Windows 7 או 10</td></tr>
+<tr><td data-t="19">מקום בדיסק</td><td data-t="20">100MB</td></tr>
+<tr><td data-t="21">הורדה</td><td data-t="22">אזור ההורדות באתר פימא, "FORCE Manager" (דורש כניסה עם משתמש מתקין)</td></tr>
+</tbody></table></div>
+<div class="callout info"><svg><use href="#i-info"/></svg><div data-t="23">סרטון של פימא שמדגים את התוכנה, כולל המסכים בעברית: <a href="https://youtu.be/VFTMJNpzti4" target="_blank" rel="noopener">התקנה ותפעול תוכנת FORCE Manager</a> (10:14, יוטיוב).</div></div>
+<div class="callout info"><svg><use href="#i-info"/></svg><div data-t="24">לחיווט, לקודי המקלדת ולתקלות החומרה ראו את <a href="#" data-open="pima-force-vision">מדריך PIMA FORCE / VISION</a>.</div></div>
+<p class="dim" data-t="25">מבוסס על FORCE Manager Quick Guide (יוני 2019), מדריך התכנות של FORCE/VISION (מרץ 2024), מדריך המשתמש בעברית, וסרטון ההדרכה של פימא (ספטמבר 2020, גרסה 1.0.0.51). ייתכנו הבדלים קטנים בגרסאות חדשות יותר.</p>
+</div>
+</details>
 
-    <nav class="quicknav" aria-label="ניווט מהיר">
-      <a class="chip" data-jump="f-about">מה התוכנה עושה</a>
-      <a class="chip" data-jump="f-install">התקנה ומסכים</a>
-      <a class="chip" data-jump="f-codes">קודים</a>
-      <a class="chip" data-jump="f-settings">הגדרות התוכנה</a>
-      <a class="chip" data-jump="f-panel">הכנה ברכזת</a>
-      <a class="chip" data-jump="f-net">חיבור ברשת</a>
-      <a class="chip" data-jump="f-cloud">חיבור בענן</a>
-      <a class="chip" data-jump="f-work">קריאה וכתיבה</a>
-      <a class="chip" data-jump="f-flow">הפעלה ראשונית</a>
-      <a class="chip" data-jump="f-diag">אבחון ושדרוג</a>
-      <a class="chip" data-jump="f-faults">תקלות</a>
-    </nav>
+<details class="section" id="fm-install">
+<summary><span class="sicon"><svg><use href="#i-grid"/></svg></span><span class="stitle" data-t="76">התקנה, כניסה ראשונה ומבנה המסכים</span><span class="chev"><svg><use href="#i-chev"/></svg></span></summary>
+<div class="sbody">
+<h4 data-t="28">התקנה, שלב אחר שלב</h4>
+<ol class="steps">
+<li data-t="29"><b>מורידים את התוכנה</b> מאזור ההורדות באתר פימא. צריך להיכנס עם משתמש מתקין.</li>
+<li data-t="30"><b>מריצים את קובץ ההתקנה</b> (Force Manager Setup) ובוחרים את שפת ההתקנה.</li>
+<li data-t="31"><b>ממשיכים באשף.</b> מסמנים "צור קיצור דרך על שולחן העבודה" ולוחצים "הבא" עד הסוף.</li>
+<li data-t="32"><b>פותחים את התוכנה בפעם הראשונה.</b> מופיע המסך <b>צור חשבון מנהל</b>. מקלידים סיסמה פעמיים ולוחצים <b>צור חשבון</b>.</li>
+<li data-t="33"><b>שומרים את הסיסמה במקום מסודר.</b> זו הסיסמה לכניסה לתוכנה, והיא לא קשורה לקודים של הרכזות.</li>
+<li data-t="34"><b>ממשיכים להגדרות התוכנה</b> לפני החיבור הראשון ללקוח: קוד הטענה ופורט האזנה. ההסבר בסעיף <a href="#" data-jump-local="fm-settings">הגדרות התוכנה</a>.</li>
+</ol>
+<h4 data-t="35">הלשוניות הראשיות</h4>
+<div class="tblwrap"><table class="data" style="min-width:0" id="fmTabsTable"><thead><tr><th style="width:30%" data-t="36">לשונית</th><th data-t="37">מה יש בה</th></tr></thead><tbody>
+<tr><td data-t="38"><b>לקוחות</b></td><td data-t="39">רשימת החשבונות. סרגל: חדש, פתח, יבא, יצא, שלח, מחק</td></tr>
+<tr><td data-t="40"><b>לקוח פעיל</b></td><td data-t="41">החשבון הפתוח: פרטי הלקוח, כל מסכי התכנות, וכפתורי החיבור, הקריאה והכתיבה</td></tr>
+<tr><td data-t="42"><b>הגדרות</b></td><td data-t="43">הגדרות התוכנה (קודים, ענן, פורט האזנה ועוד)</td></tr>
+<tr><td data-t="44"><b>כלים</b></td><td data-t="45">יומן הפעולות של התוכנה ו"שחרר נעילה לקוחות"</td></tr>
+<tr><td data-t="46"><b>עזרה</b></td><td data-t="47">מידע על התוכנה</td></tr>
+</tbody></table></div>
+<p data-t="48">בפינה העליונה מוצג מצב החיבור: <b>מנותק</b> (אפור) או <b>מחובר – טכנאי ראשי</b> (אדום). בשורת הכותרת מופיעים דגם הרכזת המחוברת וגרסתה, למשל VISION 1.4.3.</p>
+<h4 data-t="49">סרגל הכלים בלקוח הפעיל</h4>
+<div class="tblwrap"><table class="data" style="min-width:0" id="fmToolbarTable"><thead><tr><th style="width:32%" data-t="50">כפתור</th><th data-t="51">תפקיד</th></tr></thead><tbody>
+<tr><td data-t="52">צמד / בטל צימוד</td><td data-t="53">צימוד החשבון לרכזת דרך ענן פימא, או ביטולו</td></tr>
+<tr><td data-t="54">ענן</td><td data-t="55">התחברות לרכזת דרך הענן (אחרי צימוד)</td></tr>
+<tr><td data-t="56">רשת</td><td data-t="57">המתנה לחיבור נכנס מהרכזת ברשת</td></tr>
+<tr><td data-t="58">מקומי / טלפון</td><td data-t="59">ערוצי חיבור נוספים (יציאת COM מקומית, מודם)</td></tr>
+<tr><td data-t="60">קריאה</td><td data-t="61">כל האפשרויות, כל הפרמטרים, מצב מערכת, יומן ארועים, פרמטרים נבחרים</td></tr>
+<tr><td data-t="62">כתיבה</td><td data-t="63">כל הפרמטרים או פרמטרים נבחרים</td></tr>
+<tr><td data-t="64">פעולות</td><td data-t="65">פעולות מרחוק על המערכת</td></tr>
+<tr><td data-t="66">שדרוג Firmware</td><td data-t="67">שדרוג קושחת הרכזת</td></tr>
+<tr><td data-t="68">השווה / בדיקת הגדרות</td><td data-t="69">השוואה ובדיקה של ההגדרות</td></tr>
+<tr><td data-t="70">שמור, שמור כ…, יצא, שלח, סגור</td><td data-t="71">שמירת החשבון, ייצוא לקובץ, שליחה במייל וסגירה</td></tr>
+<tr><td data-t="72">התנתק</td><td data-t="73">סיום החיבור לרכזת</td></tr>
+</tbody></table></div>
+<p class="dim" data-t="74">מסכי התכנות בצד (פרטי לקוח, משתמשים, אזורים, יציאות, מוני זמן, תקלות, תקשורת, מוקדים ועוד) זהים לתפריטי הטכנאי והמשתמש ברכזת. לחיצה על לשונית פותחת לשוניות משנה.</p>
+</div>
+</details>
 
-    <label class="fieldsearch">
-      <svg><use href="#i-search"/></svg>
-      <input id="fmSearch" type="text" placeholder="חיפוש בתקלות, בקודים ובהגדרות — לדוגמה: פורט, צימוד, קוד הטענה…" autocomplete="off">
-      <span class="count" id="fmSearchCount"></span>
-    </label>
+<details class="section" id="fm-codes">
+<summary><span class="sicon"><svg><use href="#i-key"/></svg></span><span class="stitle" data-t="103">הקודים שצריך להכיר</span><span class="chev"><svg><use href="#i-chev"/></svg></span></summary>
+<div class="sbody">
+<p data-t="77">מתחברים לרכזת עם אחד משני קודים: <b>קוד הטענה</b> (Up/Download) או קוד הטכנאי.</p>
+<div class="tblwrap"><table class="data" id="fmCodesTable"><thead><tr><th style="width:26%" data-t="78">קוד</th><th style="width:18%" data-t="79">ברירת מחדל</th><th data-t="80">מה חשוב לדעת</th></tr></thead><tbody>
+<tr><td data-t="81"><b>קוד הטענה</b> (Up/Download)</td><td data-t="82">אין (נקבע בתוכנה)</td><td data-t="83">נקבע <b>רק בתוכנה</b>, בלשונית הגדרות. הוא יורד לרכזת בכתיבה הראשונה של פרמטר כלשהו, ומאז מאפשר חיבור <b>בלי אישור הלקוח</b> (אם Remote Up/Download מופעל). לא פותח תפריטי מוקד נעולים</td></tr>
+<tr><td data-t="84"><b>קוד טכנאי ראשי</b></td><td>1234</td><td data-t="85">אפשר להתחבר איתו, אבל <b>תמיד</b> נדרש אישור של המשתמש ("אפשר גישה עכשיו")</td></tr>
+<tr><td data-t="86"><b>קוד משתמש ראשי</b></td><td>5555</td><td data-t="87">בגרסה 1.3 ומעלה, בכניסה הראשונה עם 5555 מגדירים קוד משתמש ראשי וקוד טכנאי חדשים</td></tr>
+<tr><td data-t="88"><b>קוד נעילת מוקד</b></td><td data-t="89">אין</td><td data-t="90">מגביל גישה להגדרות מוקד מסוים. חיבור עם קוד כזה דורש אישור משתמש</td></tr>
+</tbody></table></div>
+<div class="callout crit"><svg><use href="#i-warn"/></svg><div data-t="91"><b>כללים לבחירת קוד:</b> 4 עד 6 ספרות. כל קוד חייב להיות שונה מכל קוד אחר במערכת, <b>ולא יכול להתחיל באותן 4 ספרות</b> כמו קוד אחר. הקודים 1234 ו-5555 שמורים. אי אפשר לראות קוד קיים או לשחזר אותו, ולכן רושמים כל קוד חדש.</div></div>
+<h4 data-t="92">החלפת קודי ברירת המחדל במקלדת (רכזת חדשה)</h4>
+<ol class="steps">
+<li data-t="93">מחברים את הרכזת למתח ומחכים עד שמופיע המסך הראשי במקלדת.</li>
+<li data-t="94">מקישים <b>5555</b>. נפתח תפריט הקודים עם שתי שורות: Master Code ו-Tech. Code.</li>
+<li data-t="95">לוחצים <b>↵</b>. הסמן עובר לימין השורה Master Code.</li>
+<li data-t="96">מקלידים קוד משתמש ראשי חדש, 4 עד 6 ספרות. רושמים אותו ומבקשים מהלקוח לשמור אותו במקום בטוח.</li>
+<li data-t="97">לוחצים <b>↵</b> כדי לשמור.</li>
+<li data-t="98">יורדים עם החץ למטה לשורה Tech. Code ולוחצים <b>↵</b>.</li>
+<li data-t="99">מקלידים קוד טכנאי חדש, 4 עד 6 ספרות, ולוחצים <b>↵</b> כדי לשמור.</li>
+<li data-t="100">לוחצים על מקש החזרה (<b>↶</b>) כדי לצאת. מעכשיו נכנסים לתפריט הטכנאי עם הקוד החדש.</li>
+</ol>
+<div class="callout info"><svg><use href="#i-info"/></svg><div data-t="101"><b>אין לכם קוד טכנאי ולא קוד הטענה?</b> אפשר להקליד 1234, אבל אז אפשר רק להגדיר מוקד חדש, ורק אם יש מוקד פנוי.</div></div>
+</div>
+</details>
 
-    
-    <details class="section" id="f-about" open>
-      <summary>
-        <span class="sicon"><svg><use href="#i-status"/></svg></span>
-        <span class="stitle">מה התוכנה עושה ואיך היא עובדת</span>
-        <span class="chev"><svg><use href="#i-chev"/></svg></span>
-      </summary>
-      <div class="sbody">
-        <p>FORCE Manager היא תוכנת Upload/Download של פימא למערכות FORCE ו-VISION. איתה הטכנאי:</p>
-        <ul>
-          <li>קורא וכותב את הגדרות המערכת – הכול או פרמטרים נבחרים</li>
-          <li>קורא את מצב המערכת ואת יומן האירועים (עד 250 אירועים)</li>
-          <li>מעדכן את שעון המערכת ומשדרג קושחה</li>
-          <li>מנהל חשבונות לקוחות, מייצא ומייבא אותם</li>
-        </ul>
-        <div class="callout warn"><svg><use href="#i-warn"/></svg><div><b>החיבור תמיד יוצא מהרכזת.</b> מטעמי אבטחה, התוכנה לא יכולה "לחייג" לרכזת. ברשת היא ממתינה ("לחץ והמתן לחיבור"), והרכזת מתחברת אליה. דרך ענן פימא אפשר להתחבר ביוזמת התוכנה, אבל רק אחרי צימוד ובאישור המשתמש הראשי.</div></div>
-        <div class="callout info"><svg><use href="#i-info"/></svg><div>סרטון של פימא שמדגים את כל מה שכאן, כולל המסכים בעברית: <a href="https://youtu.be/VFTMJNpzti4" target="_blank" rel="noopener">התקנה ותפעול תוכנת FORCE Manager</a> (10:14, יוטיוב).</div></div>
-        <h4>דרישות והורדה</h4>
-        <div class="tblwrap">
-          <table class="data" style="min-width:0">
-            <thead><tr><th style="width:30%">נושא</th><th>פרט</th></tr></thead>
-            <tbody>
-              <tr><td>מערכת הפעלה</td><td>Windows 7 או 10</td></tr>
-              <tr><td>מקום בדיסק</td><td>100MB</td></tr>
-              <tr><td>הורדה</td><td>אזור ההורדות באתר פימא, "FORCE Manager" (דורש כניסה עם משתמש מתקין)</td></tr>
-              <tr><td>ערוצי חיבור</td><td>רשת (Ethernet או סלולר) וענן פימא</td></tr>
-            </tbody>
-          </table>
-        </div>
-        <p class="dim">מבוסס על FORCE Manager Quick Guide (יוני 2019), מדריך התכנות של FORCE/VISION (מרץ 2024), מדריך המשתמש בעברית, וסרטון ההדרכה של פימא (ספטמבר 2020, גרסה 1.0.0.51). התוכנה באתר עודכנה ב-2026, ולכן ייתכנו הבדלים קטנים במסכים.</p>
-        <div class="callout info"><svg><use href="#i-info"/></svg><div>לחיווט, לקודי המקלדת ולתקלות החומרה ראו את <a href="#" data-open="pima-force-vision">מדריך PIMA FORCE / VISION</a>.</div></div>
-      </div>
-    </details>
+<details class="section" id="fm-settings">
+<summary><span class="sicon"><svg><use href="#i-sliders"/></svg></span><span class="stitle" data-t="150">הגדרות התוכנה (לשונית הגדרות)</span><span class="chev"><svg><use href="#i-chev"/></svg></span></summary>
+<div class="sbody">
+<p data-t="104">את ההגדרות האלה עושים <b>פעם אחת בכל מחשב</b>, לפני החיבור הראשון ללקוח. בלשונית <b>הגדרות</b> יש שני מסכים, לפי האייקונים בצד: <b>כללי</b> ו<b>מקומי</b>.</p>
+<h4 data-t="105">קביעת קוד ההטענה</h4>
+<ol class="steps">
+<li data-t="106">פותחים את הלשונית <b>הגדרות</b> ובוחרים את המסך <b>כללי</b>.</li>
+<li data-t="107">בשדה <b>קוד הטענה</b> מקלידים קוד לפי <a href="#" data-jump-local="fm-codes">כללי הקודים</a>. בוחרים קוד שלא נמצא בשימוש אצל הלקוחות, כדי שלא יתנגש בקוד קיים.</li>
+<li data-t="108">לא נוגעים בשדות <b>מזהה ענן</b> ו<b>כתובת ענן</b>. המזהה נוצר לבד בצימוד, והכתובת צריכה להישאר <code>application.pimalink.com</code>.</li>
+<li data-t="109">לוחצים <b>החל</b> כדי לשמור.</li>
+</ol>
+<h4 data-t="110">קביעת פורט ההאזנה (רק לחיבור ברשת)</h4>
+<ol class="steps">
+<li data-t="111">בלשונית <b>הגדרות</b> עוברים למסך <b>מקומי</b>.</li>
+<li data-t="112">בשדה <b>פורט האזנה</b> מקלידים מספר פורט פנוי. בסרטון של פימא: <b>10020</b>.</li>
+<li data-t="113">לוחצים <b>החל</b>, ורושמים את המספר. אותו פורט צריך להופיע גם בחומת האש, בראוטר וברכזת.</li>
+<li data-t="114"><b>פותחים את הפורט בחומת האש של Windows:</b> חומת האש של Windows Defender ← הגדרות מתקדמות ← כללים נכנסים ← כלל חדש ← יציאה (Port) ← TCP ← מספר הפורט ← אפשר את החיבור ← נותנים שם ושומרים.</li>
+<li data-t="115"><b>מפנים את הפורט בראוטר של המשרד</b> (Port Forwarding) אל כתובת ה-IP הפנימית של המחשב. המסכים שונים בכל ראוטר, אז נעזרים במי שמנהל את הרשת. למחשב צריכה להיות כתובת פנימית קבועה, אחרת ההפניה תפסיק לעבוד כשהכתובת תשתנה.</li>
+<li data-t="116"><b>מבררים את הכתובת החיצונית</b> של המשרד (כתובת IP או URL). היא וגם הפורט ייכנסו לרכזת כ-Callback Address.</li>
+</ol>
+<div class="callout info"><svg><use href="#i-info"/></svg><div data-t="117">שלבי חומת האש והראוטר הם הסבר כללי ולא חלק ממדריכי פימא. פימא לא נותנת תמיכה בראוטרים ובהפניית פורטים. אם אין גישה לראוטר, עובדים <a href="#" data-jump-local="fm-cloud">דרך הענן</a>.</div></div>
+<h4 data-t="118">כל השדות</h4>
+<div class="tblwrap"><table class="data" id="fmSetTable"><thead><tr><th style="width:14%" data-t="119">מסך</th><th style="width:30%" data-t="120">שדה</th><th data-t="121">הסבר</th></tr></thead><tbody>
+<tr><td data-t="122">כללי</td><td data-t="123">קוד הטענה</td><td data-t="124">קוד ה-Up/Download של הטכנאי (ראו קודים)</td></tr>
+<tr><td data-t="125">כללי</td><td data-t="126">קוד טכנאי</td><td data-t="127">קוד טכנאי לחיבור. דורש אישור משתמש</td></tr>
+<tr><td data-t="128">כללי</td><td data-t="129">מזהה ענן</td><td data-t="130">מזהה התוכנה בענן פימא. נוצר אוטומטית</td></tr>
+<tr><td data-t="131">כללי</td><td data-t="132">כתובת ענן</td><td data-t="133"><code>application.pimalink.com</code>. לא לשנות בלי תמיכת פימא</td></tr>
+<tr><td data-t="134">כללי</td><td data-t="135">כותרת שדה 1–3</td><td data-t="136">שמות לשדות חופשיים בפרטי הלקוח</td></tr>
+<tr><td data-t="137">מקומי</td><td data-t="138">נתיב לקובץ לקוחות</td><td data-t="139">קובץ החשבונות (<code>ForceManager.accnt</code>). משנים רק אם הקובץ משותף ברשת</td></tr>
+<tr><td data-t="140">מקומי</td><td data-t="141">שפה</td><td data-t="142">שפת הממשק. בוחרים מהרשימה מבין השפות הזמינות</td></tr>
+<tr><td data-t="143">מקומי</td><td data-t="144">פורט מקומי / שם מודם / פורט מודם / שורת איתחול מודם</td><td data-t="145">ערוצי COM ומודם. לרוב לא נדרשים</td></tr>
+<tr><td data-t="146">מקומי</td><td data-t="147"><b>פורט האזנה</b></td><td data-t="148">הפורט שהתוכנה מאזינה בו לחיבור מהרכזת (בסרטון: <b>10020</b>). חייב להיות פתוח בראוטר ובחומת האש, וזהה לפורט שמוגדר ברכזת</td></tr>
+</tbody></table></div>
+</div>
+</details>
 
-    
-    <details class="section" id="f-install">
-      <summary>
-        <span class="sicon"><svg><use href="#i-grid"/></svg></span>
-        <span class="stitle">התקנה, כניסה ראשונה ומבנה המסכים</span>
-        <span class="chev"><svg><use href="#i-chev"/></svg></span>
-      </summary>
-      <div class="sbody">
-        <h4>התקנה</h4>
-        <ol class="steps">
-          <li>מריצים את קובץ ההתקנה (Force Manager Setup) ובוחרים שפת התקנה.</li>
-          <li>אשף ההתקנה בעברית: מסמנים "צור קיצור דרך על שולחן העבודה" וממשיכים עם "הבא" עד הסוף.</li>
-          <li>בפתיחה הראשונה מופיע <b>צור חשבון מנהל</b>: מקלידים סיסמה פעמיים ולוחצים <b>צור חשבון</b>. זו הסיסמה לכניסה לתוכנה – לשמור אותה.</li>
-        </ol>
-        <h4>הלשוניות הראשיות</h4>
-        <div class="tblwrap">
-          <table class="data" style="min-width:0" id="fmTabsTable">
-            <thead><tr><th style="width:22%">לשונית</th><th>מה יש בה</th></tr></thead>
-            <tbody>
-              <tr><td><b>לקוחות</b></td><td>רשימת החשבונות. סרגל: חדש, פתח, יבא, יצא, שלח, מחק</td></tr>
-              <tr><td><b>לקוח פעיל</b></td><td>החשבון הפתוח: פרטי הלקוח, כל מסכי התכנות, וכפתורי החיבור, הקריאה והכתיבה</td></tr>
-              <tr><td><b>הגדרות</b></td><td>הגדרות התוכנה (קודים, ענן, פורט האזנה ועוד)</td></tr>
-              <tr><td><b>כלים</b></td><td>יומן הפעולות של התוכנה ו"שחרר נעילה לקוחות"</td></tr>
-              <tr><td><b>עזרה</b></td><td>מידע על התוכנה</td></tr>
-            </tbody>
-          </table>
-        </div>
-        <p>בפינה העליונה מוצג מצב החיבור: <b>מנותק</b> (אפור) או <b>מחובר – טכנאי ראשי</b> (אדום). בשורת הכותרת מופיעים דגם הרכזת המחוברת וגרסתה, למשל VISION 1.4.3.</p>
-        <h4>סרגל הכלים בלקוח הפעיל</h4>
-        <div class="tblwrap">
-          <table class="data" style="min-width:0" id="fmToolbarTable">
-            <thead><tr><th style="width:26%">כפתור</th><th>תפקיד</th></tr></thead>
-            <tbody>
-              <tr><td>צמד / בטל צימוד</td><td>צימוד החשבון לרכזת דרך ענן פימא, או ביטולו</td></tr>
-              <tr><td>ענן</td><td>התחברות לרכזת דרך הענן (אחרי צימוד)</td></tr>
-              <tr><td>רשת</td><td>המתנה לחיבור נכנס מהרכזת ברשת</td></tr>
-              <tr><td>מקומי / טלפון</td><td>ערוצי חיבור נוספים (יציאת COM מקומית, מודם)</td></tr>
-              <tr><td>קריאה</td><td>כל האפשרויות, כל הפרמטרים, מצב מערכת, יומן ארועים, פרמטרים נבחרים</td></tr>
-              <tr><td>כתיבה</td><td>כל הפרמטרים או פרמטרים נבחרים</td></tr>
-              <tr><td>פעולות</td><td>פעולות מרחוק על המערכת</td></tr>
-              <tr><td>שדרוג Firmware</td><td>שדרוג קושחת הרכזת</td></tr>
-              <tr><td>השווה / בדיקת הגדרות</td><td>השוואה ובדיקה של ההגדרות</td></tr>
-              <tr><td>שמור, שמור כ…, יצא, שלח, סגור</td><td>שמירת החשבון, ייצוא לקובץ, שליחה במייל וסגירה</td></tr>
-              <tr><td>התנתק</td><td>סיום החיבור לרכזת</td></tr>
-            </tbody>
-          </table>
-        </div>
-        <p class="dim">מסכי התכנות בצד (פרטי לקוח, משתמשים, אזורים, יציאות, מוני זמן, תקלות, הגדרות כלליות, תקשורת, מוקדים, אנשי קשר, דריכה אוטומטית, אביזרים ועוד) זהים לתפריטי הטכנאי והמשתמש ברכזת.</p>
-      </div>
-    </details>
+<details class="section" id="fm-panel">
+<summary><span class="sicon"><svg><use href="#i-grid"/></svg></span><span class="stitle" data-t="193">הכנה ברכזת (תפריט טכנאי ותפריט משתמש)</span><span class="chev"><svg><use href="#i-chev"/></svg></span></summary>
+<div class="sbody">
+<p data-t="151">את השלבים האלה עושים במקלדת, באתר, לפני החיבור הראשון. בכל התפריט: <b>↵</b> נכנס לשדה ושומר, החצים עוברים בין שורות, ו-<b>↶</b> חוזר אחורה.</p>
+<h4 data-t="152">שלב א: חיבור הרכזת לרשת</h4>
+<ol class="steps">
+<li data-t="153">נכנסים לתפריט הטכנאי עם קוד הטכנאי, ומגיעים אל <span class="path">System Configuration → CMS &amp; Communications → Network Settings</span>.</li>
+<li data-t="154">מסמנים <b>Connected to Network</b>.</li>
+<li data-t="155"><b>כתובת אוטומטית (הדרך הפשוטה):</b> מסמנים <b>DHCP</b>. הראוטר של הלקוח ייתן לרכזת כתובת.</li>
+<li data-t="156"><b>כתובת קבועה:</b> מבטלים את הסימון של DHCP, וממלאים Static IP, ‏Netmask, ‏DNS ו-Default Gateway לפי מנהל הרשת של הלקוח.</li>
+<li data-t="157"><b>יוצאים לגמרי מתפריט הטכנאי.</b> שינויי הכתובת נכנסים לתוקף רק ביציאה.</li>
+<li data-t="158">בודקים שיש אינטרנט: <span class="path">Tests &amp; Diagnostics → Communication Tests → Internet test</span>. אם הבדיקה נכשלת, בודקים כבל וראוטר לפני שממשיכים.</li>
+</ol>
+<h4 data-t="159">שלב ב: לאן הרכזת מתחברת (רק לחיבור ברשת)</h4>
+<ol class="steps">
+<li data-t="160">חוזרים אל <span class="path">Network Settings → Callback Address, Port</span>.</li>
+<li data-t="161">מקלידים את הכתובת החיצונית של המשרד (IP או URL) ואת פורט ההאזנה, ושומרים.</li>
+<li data-t="162">אם הרכזת מתחברת בסלולר, מגדירים אותו דבר גם ב-<span class="path">Cellular Data Settings</span>. בלי זה, הלקוח יצטרך להקליד את הכתובת בעצמו בכל חיבור.</li>
+</ol>
+<h4 data-t="163">שלב ג: אישור חיבור מרחוק</h4>
+<ol class="steps">
+<li data-t="164">נכנסים אל <span class="path">CMS &amp; Communications → General Settings</span>.</li>
+<li data-t="165">מסמנים <b>Remote Up/Download</b>. מעכשיו אפשר להתחבר עם קוד ההטענה בלי שהלקוח יאשר.</li>
+<li data-t="166"><b>חשוב:</b> ההגדרה מתחילה לעבוד רק אחרי כתיבה אחת לפחות מהתוכנה. בחיבור הראשון עדיין צריך את אישור הלקוח.</li>
+</ol>
+<h4 data-t="167">פרמטרים בתפריט הטכנאי</h4>
+<div class="tblwrap"><table class="data" id="fmPanelTable"><thead><tr><th style="width:36%" data-t="168">מיקום בתפריט</th><th data-t="169">מה מגדירים</th></tr></thead><tbody>
+<tr><td data-t="170">CMS &amp; Communications ← General Settings ← <b>Remote Up/Download</b></td><td data-t="171">מסומן = חיבור מרחוק בלי אישור משתמש, אחרי הורדה אחת לפחות. לא מסומן = המשתמש מאשר בכל פעם</td></tr>
+<tr><td data-t="172">… ← Network Settings</td><td data-t="173">Connected to Network, ‏DHCP או IP קבוע (Netmask, DNS, Gateway), ‏Callback Address ופורט</td></tr>
+<tr><td data-t="174">… ← Cellular Data Settings</td><td data-t="175">Cellular Modem = Installed. ‏APN: שם עד 16 תווים, או <b>1</b> כשהספק קובע את השם, או ריק כשאין APN. שם משתמש וסיסמה מהספק. Callback Address ופורט</td></tr>
+<tr><td data-t="176">… ← PIMA Cloud</td><td data-t="177">בוחרים ערוץ לענן (רשת או סלולר). כתובת force.pimalink.com, פורט 13000 – לא לשנות. בערוץ שלא משתמשים בו מגדירים פורט 0. לא לסמן יותר מערוץ ראשי אחד</td></tr>
+</tbody></table></div>
+<h4 data-t="178">בתפריט המשתמש (מה הלקוח לוחץ)</h4>
+<div class="tblwrap"><table class="data" style="min-width:0" id="fmUserTable"><thead><tr><th style="width:44%" data-t="179">תפריט</th><th data-t="180">מה זה עושה</th></tr></thead><tbody>
+<tr><td data-t="181">תקשורת ← שירות מרחוק ← <b>אפשר גישה עכשיו</b></td><td data-t="182">אישור חד-פעמי לטכנאי להתחבר. תקף עד 5 דקות</td></tr>
+<tr><td data-t="183">תקשורת ← שירות מרחוק ← <b>ברשת</b> ← IP/URL, התחבר</td><td data-t="184">הקלדת כתובת המחשב בצורה IP:Port (בלי רווח) ויציאת חיבור ל-FORCE Manager</td></tr>
+<tr><td data-t="185">תקשורת ← שירות מרחוק ← <b>בערוץ סלולרי</b></td><td data-t="186">אותו דבר דרך מודם סלולרי</td></tr>
+<tr><td data-t="187">תקשורת ← ענן פימא ← <b>צימוד לענן</b></td><td data-t="188">מציג קוד צימוד לתוכנה ולאפליקציה. "בטל צימוד" מנתק</td></tr>
+<tr><td data-t="189">אפשרויות מערכת ← <b>אישור לטכנאי</b></td><td data-t="190">מאפשר לטכנאי להיכנס עם 1234 או עם קוד נעילת מוקד</td></tr>
+</tbody></table></div>
+<div class="callout info"><svg><use href="#i-info"/></svg><div data-t="191">קיצורים לשיחה עם הלקוח: לחיצה ארוכה על <b>6</b> פותחת את "שירות מרחוק". לחיצה ארוכה על <b>8</b> ואז קוד המשתמש הראשי מציגה את קוד הצימוד לענן.</div></div>
+</div>
+</details>
 
-    
-    <details class="section" id="f-codes">
-      <summary>
-        <span class="sicon"><svg><use href="#i-key"/></svg></span>
-        <span class="stitle">הקודים שצריך להכיר</span>
-        <span class="chev"><svg><use href="#i-chev"/></svg></span>
-      </summary>
-      <div class="sbody">
-        <p>מתחברים לרכזת עם אחד משני קודים: <b>קוד הטענה</b> (Up/Download) או קוד הטכנאי.</p>
-        <div class="tblwrap">
-          <table class="data" id="fmCodesTable">
-            <thead><tr><th style="width:24%">קוד</th><th style="width:18%">ברירת מחדל</th><th>מה חשוב לדעת</th></tr></thead>
-            <tbody>
-              <tr><td><b>קוד הטענה</b> (Up/Download)</td><td>אין (נקבע בתוכנה)</td><td>נקבע <b>רק בתוכנה</b>, בלשונית הגדרות. הוא יורד לרכזת עם ההורדה הראשונה של פרמטר כלשהו, ומאז מאפשר חיבור <b>בלי אישור הלקוח</b> (אם Remote Up/Download מופעל). לא פותח תפריטי מוקד נעולים</td></tr>
-              <tr><td><b>קוד טכנאי ראשי</b></td><td>1234</td><td>אפשר להתחבר איתו, אבל <b>תמיד</b> נדרש אישור של המשתמש ("אפשר גישה עכשיו")</td></tr>
-              <tr><td><b>קוד משתמש ראשי</b></td><td>5555</td><td>בגרסה 1.3 ומעלה, בכניסה הראשונה עם 5555 מגדירים קוד משתמש ראשי וקוד טכנאי חדשים</td></tr>
-              <tr><td><b>קוד נעילת מוקד</b></td><td>אין</td><td>מגביל גישה להגדרות מוקד מסוים. חיבור עם קוד כזה דורש אישור משתמש</td></tr>
-            </tbody>
-          </table>
-        </div>
-        <div class="callout crit"><svg><use href="#i-warn"/></svg><div>כל קוד במערכת חייב להיות שונה מכל קוד אחר, <b>ולא יכול להתחיל באותן 4 ספרות</b> כמו קוד אחר. הקודים 1234 ו-5555 שמורים. אם אין לכם קוד טכנאי ולא קוד הטענה, הקלידו 1234 – תוכלו רק להגדיר מוקד חדש, אם יש מוקד פנוי.</div></div>
-      </div>
-    </details>
+<details class="section" id="fm-net">
+<summary><span class="sicon"><svg><use href="#i-plug"/></svg></span><span class="stitle" data-t="211">חיבור ברשת (הרכזת מתחברת למשרד)</span><span class="chev"><svg><use href="#i-chev"/></svg></span></summary>
+<div class="sbody">
+<h4 data-t="194">לפני שמתחברים</h4>
+<ul>
+<li data-t="195">פורט ההאזנה מוגדר בתוכנה, ופתוח בחומת האש ובראוטר (<a href="#" data-jump-local="fm-settings">איך עושים את זה</a>).</li>
+<li data-t="196">הרכזת מחוברת לאינטרנט, ומוגדרת בה Callback Address (<a href="#" data-jump-local="fm-panel">הכנה ברכזת</a>).</li>
+<li data-t="197">קוד הטענה או קוד טכנאי ביד.</li>
+<li data-t="198">הלקוח ליד המקלדת ועל הקו: הוא צריך ללחוץ "התחבר" בזמן שהתוכנה ממתינה.</li>
+</ul>
+<h4 data-t="199">החיבור, שלב אחר שלב</h4>
+<ol class="steps">
+<li data-t="200"><b>אתם:</b> בלשונית לקוחות פותחים את החשבון של הלקוח בלחיצה כפולה. לקוח חדש? <a href="#" data-jump-local="fm-work">פותחים חשבון חדש</a>.</li>
+<li data-t="201"><b>אתם:</b> לוחצים על <b>רשת</b> בסרגל הכלים. נפתח חלון עם הפורט והקוד.</li>
+<li data-t="202"><b>אתם:</b> בודקים שהפורט הוא פורט ההאזנה שהגדרתם (למשל 10020), ומקלידים קוד הטענה או קוד טכנאי.</li>
+<li data-t="203"><b>אתם:</b> לוחצים <b>לחץ והמתן לחיבור</b>. מופיע "פורט האזנה: 10020", והתוכנה ממתינה עד <b>120 שניות</b>.</li>
+<li data-t="204"><b>הלקוח, בזמן הזה:</b> לחיצה ארוכה על <b>6</b> ← <b>ברשת</b> ← <b>התחבר</b>.</li>
+<li data-t="205"><b>אם לא הוגדרה Callback Address ברכזת:</b> לפני "התחבר" הלקוח מקליד את הכתובת והפורט בצורה <code>IP:Port</code>, בלי רווח. מקריאים לו לאט ומבקשים שיחזור עליהם.</li>
+<li data-t="206"><b>בודקים שהחיבור נוצר:</b> בפינה העליונה מופיע <b>מחובר – טכנאי ראשי</b> באדום, ובמקלדות הלקוח מופיע "Technician On-site".</li>
+<li data-t="207"><b>קודם כול קוראים</b> את ההגדרות מהרכזת, ורק אז משנים. ההסבר ב<a href="#" data-jump-local="fm-work">חשבונות, קריאה וכתיבה</a>.</li>
+<li data-t="208"><b>בסיום:</b> שומרים את החשבון, לוחצים <b>התנתק</b>, ומוודאים עם הלקוח שההודעה ירדה מהמקלדת.</li>
+</ol>
+<div class="callout warn"><svg><use href="#i-warn"/></svg><div data-t="209"><b>עברו 120 שניות בלי חיבור?</b> לוחצים שוב "לחץ והמתן לחיבור" ומבקשים מהלקוח ללחוץ "התחבר" מיד. אם גם זה לא עוזר, עוברים ל<a href="#" data-jump-local="fm-faults">טבלת התקלות</a>.</div></div>
+</div>
+</details>
 
-    
-    <details class="section" id="f-settings">
-      <summary>
-        <span class="sicon"><svg><use href="#i-sliders"/></svg></span>
-        <span class="stitle">הגדרות התוכנה (לשונית הגדרות)</span>
-        <span class="chev"><svg><use href="#i-chev"/></svg></span>
-      </summary>
-      <div class="sbody">
-        <p>בלשונית <b>הגדרות</b> יש שני מסכים, לפי האייקונים בצד: כללי ומקומי. שומרים בכפתור <b>החל</b>.</p>
-        <div class="tblwrap">
-          <table class="data" id="fmSetTable">
-            <thead><tr><th style="width:12%">מסך</th><th style="width:26%">שדה</th><th>הסבר</th></tr></thead>
-            <tbody>
-              <tr><td>כללי</td><td>קוד הטענה</td><td>קוד ה-Up/Download של הטכנאי (ראו קודים)</td></tr>
-              <tr><td>כללי</td><td>קוד טכנאי</td><td>קוד טכנאי לחיבור. דורש אישור משתמש</td></tr>
-              <tr><td>כללי</td><td>מזהה ענן</td><td>מזהה התוכנה בענן פימא. נוצר אוטומטית</td></tr>
-              <tr><td>כללי</td><td>כתובת ענן</td><td><code>application.pimalink.com</code>. לא לשנות בלי תמיכת פימא</td></tr>
-              <tr><td>כללי</td><td>כותרת שדה 1–3</td><td>שמות לשדות חופשיים בפרטי הלקוח</td></tr>
-              <tr><td>מקומי</td><td>נתיב לקובץ לקוחות</td><td>קובץ החשבונות (<code>ForceManager.accnt</code>). משנים רק אם הקובץ משותף ברשת</td></tr>
-              <tr><td>מקומי</td><td>שפה</td><td>שפת הממשק (Hebrew)</td></tr>
-              <tr><td>מקומי</td><td>פורט מקומי / שם מודם / פורט מודם / שורת איתחול מודם</td><td>ערוצי COM ומודם. לרוב לא נדרשים</td></tr>
-              <tr><td>מקומי</td><td><b>פורט האזנה</b></td><td>הפורט שהתוכנה מאזינה בו לחיבור מהרכזת (בסרטון: <b>10020</b>). חייב להיות פתוח בראוטר ובחומת האש, וזהה לפורט שמוגדר ברכזת</td></tr>
-            </tbody>
-          </table>
-        </div>
-      </div>
-    </details>
+<details class="section" id="fm-cloud">
+<summary><span class="sicon"><svg><use href="#i-app"/></svg></span><span class="stitle" data-t="228">חיבור דרך ענן פימא</span><span class="chev"><svg><use href="#i-chev"/></svg></span></summary>
+<div class="sbody">
+<p data-t="212">בענן לא צריך הפניית פורטים. מצמדים פעם אחת את החשבון לרכזת של הלקוח, ואחר כך מתחברים בלי לצמד שוב.</p>
+<h4 data-t="213">צימוד (פעם אחת לכל לקוח)</h4>
+<ol class="steps">
+<li data-t="214"><b>בודקים שהרכזת מגיעה לענן:</b> במקלדת, <span class="path">Tests &amp; Diagnostics → Communication Tests → PIMA cloud</span>.</li>
+<li data-t="215"><b>אתם:</b> פותחים את חשבון הלקוח (או יוצרים חדש) ולוחצים <b>צמד</b>. נפתח חלון <b>צימוד לענן</b> שמחכה לקוד.</li>
+<li data-t="216"><b>הלקוח:</b> לחיצה ארוכה על <b>8</b> במקלדת, ואז קוד המשתמש הראשי. אפשר גם דרך התפריט: תקשורת ← ענן פימא ← צימוד לענן.</li>
+<li data-t="217"><b>הלקוח</b> מקריא את הקוד שמופיע על המסך. הקוד תקף לכמה דקות בלבד.</li>
+<li data-t="218"><b>אתם:</b> מקלידים את הקוד בחלון ולוחצים <b>אשר</b>.</li>
+<li data-t="219"><b>בודקים שהצימוד הצליח:</b> הכפתור צמד מתחלף ל-<b>בטל צימוד</b>. אם הוא לא התחלף, מבקשים קוד חדש ומנסים שוב.</li>
+</ol>
+<h4 data-t="220">התחברות (בכל פעם)</h4>
+<ol class="steps">
+<li data-t="221">לוחצים <b>ענן</b>. בחלון מופיעה כתובת הענן <code>application.pimalink.com</code>. לא משנים אותה.</li>
+<li data-t="222">מקלידים קוד הטענה או קוד טכנאי. <b>עדיין לא לוחצים "התחבר"</b> אם צריך אישור של הלקוח (השלב הבא).</li>
+<li data-t="223"><b>מתי צריך אישור?</b> כשמתחברים עם קוד טכנאי, כש-Remote Up/Download לא מסומן, או בחיבור הראשון. הלקוח לוחץ לחיצה ארוכה על <b>6</b> ← <b>אפשר גישה עכשיו</b>. האישור תקף עד 5 דקות.</li>
+<li data-t="224">לוחצים <b>התחבר</b> ומחכים לעדכון ב-Status.</li>
+<li data-t="225">כשהחיבור נוצר, בפינה העליונה מופיע <b>מחובר – טכנאי ראשי</b>, ובמקלדות מופיע "Technician On-site".</li>
+<li data-t="226">בסיום שומרים את החשבון ולוחצים <b>התנתק</b>. הצימוד נשאר לפעם הבאה.</li>
+</ol>
+</div>
+</details>
 
-    
-    <details class="section" id="f-panel">
-      <summary>
-        <span class="sicon"><svg><use href="#i-grid"/></svg></span>
-        <span class="stitle">הכנה ברכזת (תפריט טכנאי ותפריט משתמש)</span>
-        <span class="chev"><svg><use href="#i-chev"/></svg></span>
-      </summary>
-      <div class="sbody">
-        <h4>בתפריט הטכנאי</h4>
-        <div class="tblwrap">
-          <table class="data" id="fmPanelTable">
-            <thead><tr><th style="width:36%">מיקום בתפריט</th><th>מה מגדירים</th></tr></thead>
-            <tbody>
-              <tr><td>System Configuration ← CMS Communications ← General Settings ← <b>Remote Up/Download</b></td><td>מסומן = חיבור מרחוק בלי אישור משתמש. תקף רק אחרי הורדה אחת לפחות. לא מסומן = המשתמש מאשר בכל פעם</td></tr>
-              <tr><td>… ← Network Settings</td><td>Connected to Network, ‏DHCP או IP קבוע (Netmask, DNS, Gateway). שינוי נכנס לתוקף ביציאה מתפריט הטכנאי</td></tr>
-              <tr><td>… ← Network Settings ← <b>Callback Address, Port</b></td><td>כתובת ה-IP או ה-URL והפורט של מחשב ה-FORCE Manager. כך הלקוח לא צריך להקליד אותם</td></tr>
-              <tr><td>… ← Cellular Data Settings</td><td>Cellular Modem = Installed, ‏APN (או '1' כשהספק קובע), Callback Address ופורט לחיבור בסלולר</td></tr>
-              <tr><td>… ← PIMA Cloud</td><td>ערוץ לענן (רשת או סלולר). כתובת force.pimalink.com, פורט 13000. לא לשנות. לא לסמן יותר מערוץ ראשי אחד</td></tr>
-            </tbody>
-          </table>
-        </div>
-        <h4>בתפריט המשתמש (מה הלקוח לוחץ)</h4>
-        <div class="tblwrap">
-          <table class="data" style="min-width:0" id="fmUserTable">
-            <thead><tr><th style="width:44%">תפריט</th><th>מה זה עושה</th></tr></thead>
-            <tbody>
-              <tr><td>תקשורת ← שירות מרחוק ← <b>אפשר גישה עכשיו</b></td><td>אישור חד-פעמי לטכנאי להתחבר. תקף עד 5 דקות</td></tr>
-              <tr><td>תקשורת ← שירות מרחוק ← <b>ברשת</b> ← IP/URL, התחבר</td><td>הקלדת כתובת המחשב בצורה IP:Port (בלי רווח) ויציאת חיבור ל-FORCE Manager</td></tr>
-              <tr><td>תקשורת ← שירות מרחוק ← <b>בערוץ סלולרי</b></td><td>אותו דבר דרך מודם סלולרי</td></tr>
-              <tr><td>תקשורת ← ענן פימא ← <b>צימוד לענן</b></td><td>מציג קוד צימוד לתוכנה ולאפליקציה. "בטל צימוד" מנתק</td></tr>
-              <tr><td>אפשרויות מערכת ← <b>אישור לטכנאי</b></td><td>מאפשר לטכנאי להיכנס עם 1234 או עם קוד נעילת מוקד</td></tr>
-            </tbody>
-          </table>
-        </div>
-        <div class="callout info"><svg><use href="#i-info"/></svg><div>קיצורים לשיחה עם הלקוח: לחיצה ארוכה על <b>6</b> פותחת את "שירות מרחוק". לחיצה ארוכה על <b>8</b> ואז קוד המשתמש הראשי מציגה את קוד הצימוד לענן.</div></div>
-      </div>
-    </details>
+<details class="section" id="fm-work">
+<summary><span class="sicon"><svg><use href="#i-reset"/></svg></span><span class="stitle" data-t="268">חשבונות, קריאה וכתיבה</span><span class="chev"><svg><use href="#i-chev"/></svg></span></summary>
+<div class="sbody">
+<div class="callout crit"><svg><use href="#i-warn"/></svg><div data-t="229"><b>לפני כל שינוי קוראים את ההגדרות מהרכזת</b> (קריאה ← כל הפרמטרים). כתיבה של "כל הפרמטרים" דורסת את מה שברכזת, כולל קוד המשתמש הראשי וקוד הטכנאי. לשינוי קטן כותבים רק פרמטרים נבחרים.</div></div>
+<h4 data-t="230">פתיחת חשבון ללקוח חדש</h4>
+<ol class="steps">
+<li data-t="231">בלשונית <b>לקוחות</b> לוחצים <b>חדש</b>. נפתחת רשימה של סוגי מערכות.</li>
+<li data-t="232"><b>בודקים את הדגם על לוח הרכזת</b> ובוחרים אותו מהרשימה: Force 144, Force 32, Force LITE, Force 16, Vision, או Teken 1337 (מערכת תקן).</li>
+<li data-t="233">לרוב הדגמים יש גרסת <b>Israel</b> וגרסת STD. להתקנות בארץ בוחרים <b>Israel</b>, ולוחצים <b>אשר</b>.</li>
+<li data-t="234">במסך <b>פרטי לקוח</b> ממלאים שם, כתובת, טלפונים ותאריך התקנה.</li>
+<li data-t="235">לוחצים <b>שמור</b>. החשבון מופיע מעכשיו ברשימת הלקוחות.</li>
+</ol>
+<h4 data-t="236">שינוי הגדרות ברכזת קיימת</h4>
+<ol class="steps">
+<li data-t="237">מתחברים לרכזת <a href="#" data-jump-local="fm-net">ברשת</a> או <a href="#" data-jump-local="fm-cloud">בענן</a>, ומוודאים שהמצב הוא "מחובר".</li>
+<li data-t="238">בודקים בשורת הכותרת שהדגם והגרסה מתאימים לסוג החשבון שפתחתם.</li>
+<li data-t="239">לוחצים <b>קריאה ← כל הפרמטרים</b> ומחכים לסיום.</li>
+<li data-t="240"><b>שומרים עותק של המצב הקיים:</b> לוחצים <b>שמור</b>, ואם צריך גם <b>יצא</b>. כך אפשר לחזור אחורה.</li>
+<li data-t="241">בלשוניות שבצד עוברים למסך הרצוי (משתמשים, אזורים, יציאות וכו') ומשנים את הערכים. בחלק מהשדות בוחרים ערך מרשימה.</li>
+<li data-t="242"><b>שינוי קטן:</b> מחזיקים <b>Ctrl</b> ולוחצים על כל שדה ששיניתם, גם בכמה מסכים. אחר כך <b>כתיבה ← פרמטרים נבחרים</b>.</li>
+<li data-t="243"><b>תכנות מלא</b> (רכזת חדשה): <b>כתיבה ← כל הפרמטרים</b>. עושים את זה רק אחרי קריאה מלאה באותו חיבור.</li>
+<li data-t="244"><b>בודקים שהשינוי נקלט:</b> קוראים שוב את הפרמטרים ששיניתם ומשווים. אם אפשר, מבקשים מהלקוח לבדוק בפועל, למשל דריכה או פתיחת אזור.</li>
+<li data-t="245">לוחצים <b>שמור</b> ואז <b>התנתק</b>.</li>
+</ol>
+<h4 data-t="246">מה כל אפשרות עושה</h4>
+<div class="tblwrap"><table class="data" style="min-width:0" id="fmRwTable"><thead><tr><th style="width:38%" data-t="247">פעולה</th><th data-t="248">מה היא עושה</th></tr></thead><tbody>
+<tr><td data-t="249">קריאה ← כל האפשרויות</td><td data-t="250">קריאה של הכול: פרמטרים, מצב ויומן</td></tr>
+<tr><td data-t="251">קריאה ← כל הפרמטרים</td><td data-t="252">כל ההגדרות מהרכזת</td></tr>
+<tr><td data-t="253">קריאה ← מצב מערכת</td><td data-t="254">המצב הנוכחי של הרכזת</td></tr>
+<tr><td data-t="255">קריאה ← יומן ארועים</td><td data-t="256">עד 250 האירועים האחרונים</td></tr>
+<tr><td data-t="257">קריאה / כתיבה ← פרמטרים נבחרים</td><td data-t="258">רק הפרמטרים שסומנו עם Ctrl</td></tr>
+<tr><td data-t="259">כתיבה ← כל הפרמטרים</td><td data-t="260">כתיבת כל ההגדרות לרכזת</td></tr>
+</tbody></table></div>
+<div class="callout info"><svg><use href="#i-info"/></svg><div data-t="261">הכתיבה הראשונה לרכזת, מכל סוג, מורידה אליה גם את קוד ההטענה.</div></div>
+<h4 data-t="262">ייצוא, ייבוא ותבניות</h4>
+<ol class="steps">
+<li data-t="263"><b>ייצוא:</b> בוחרים חשבון, לוחצים <b>יצא</b>, וקובעים סיסמה לקובץ. הקובץ נשמר בפורמט Excel. בלי הסיסמה אי אפשר יהיה להשתמש בו, אז רושמים אותה.</li>
+<li data-t="264"><b>שליחה במייל:</b> לוחצים <b>שלח</b>. תוכנת המייל נפתחת עם הקובץ המוגן מצורף. את הסיסמה שולחים בנפרד.</li>
+<li data-t="265"><b>תבנית:</b> מכינים חשבון אחד לכל סוג התקנה ומייצאים אותו. ללקוח חדש לוחצים <b>יבא</b>, בוחרים את התבנית, ומעדכנים פרטי לקוח.</li>
+</ol>
+<p data-t="266"><b>קובץ החשבונות נעול?</b> זה קורה כשהקובץ משותף ברשת והתוכנה נסגרה בלי שמירה. בלשונית <b>כלים</b> לוחצים <b>שחרר נעילה לקוחות</b>. מה שלא נשמר אובד.</p>
+</div>
+</details>
 
-    
-    <details class="section" id="f-net">
-      <summary>
-        <span class="sicon"><svg><use href="#i-plug"/></svg></span>
-        <span class="stitle">חיבור ברשת (הרכזת מתחברת למשרד)</span>
-        <span class="chev"><svg><use href="#i-chev"/></svg></span>
-      </summary>
-      <div class="sbody">
-        <h4>לפני שמתחברים</h4>
-        <ul>
-          <li>כתובת IP של המחשב, או של הראוטר (עם הפניית פורט למחשב), או URL.</li>
-          <li>פורט ההאזנה (בלשונית הגדרות ← מקומי) פתוח בראוטר ובחומת האש של המחשב.</li>
-          <li>Remote Up/Download מופעל ברכזת. אחרת הלקוח יאשר בכל פעם.</li>
-          <li>קוד הטענה או קוד טכנאי ביד.</li>
-        </ul>
-        <h4>החיבור</h4>
-        <ol class="steps">
-          <li>לשונית לקוחות ← פותחים את החשבון (או חדש).</li>
-          <li>לוחצים על <b>רשת</b>. בחלון: הפורט (למשל 10020) והקוד. לוחצים <b>לחץ והמתן לחיבור</b>.</li>
-          <li>החלון מציג "פורט האזנה: 10020" ו-Status. התוכנה ממתינה עד <b>120 שניות</b>.</li>
-          <li>הלקוח לוחץ <b>התחבר</b> ב"שירות מרחוק ← ברשת". אם לא הוגדרה Callback Address ברכזת, הוא מקליד קודם IP:Port.</li>
-          <li>כשהחיבור נוצר, בפינה העליונה מופיע <b>מחובר – טכנאי ראשי</b>, ובמקלדות מופיע "Technician On-site".</li>
-          <li>בסיום: <b>התנתק</b>.</li>
-        </ol>
-      </div>
-    </details>
+<details class="section" id="fm-flow">
+<summary><span class="sicon"><svg><use href="#i-check"/></svg></span><span class="stitle" data-t="297">צ'ק ליסט הפעלה ראשונית עם התוכנה</span><span class="chev"><svg><use href="#i-chev"/></svg></span></summary>
+<div class="sbody">
+<p class="dim" data-t="269">לרכזת חדשה שכבר חוברה לרשת או לסלולר. השלבים 1–4 נעשים במקלדת באתר. מתחת לכל שלב יש קישור להסבר המלא.</p>
+<div class="progress-wrap"><div class="progress-track"><div class="progress-fill" id="fmFlowFill"></div></div><div class="progress-label"><span><b id="fmFlowDone">0</b> / <span id="fmFlowTotal">12</span> <span data-t="270">הושלמו</span></span><button type="button" class="reset-btn" id="fmFlowReset" data-t="271">איפוס</button></div></div>
+<ul class="checklist" id="fmFlowChecklist">
+<li class="check-row"><label style="display:flex;align-items:flex-start;gap:12px;width:100%"><input type="checkbox" data-flow="1"><span class="check-text" data-t="272">כניסה ראשונה עם 5555 והגדרת קוד משתמש ראשי וקוד טכנאי חדשים</span></label><a href="#" class="more" data-jump-local="fm-codes" data-t="273">הסבר מלא</a></li>
+<li class="check-row"><label style="display:flex;align-items:flex-start;gap:12px;width:100%"><input type="checkbox" data-flow="2"><span class="check-text" data-t="274">Network Settings: מחובר לרשת, ‏DHCP או IP קבוע. לצאת מתפריט הטכנאי כדי שיחול</span></label><a href="#" class="more" data-jump-local="fm-panel" data-t="275">הסבר מלא</a></li>
+<li class="check-row"><label style="display:flex;align-items:flex-start;gap:12px;width:100%"><input type="checkbox" data-flow="3"><span class="check-text" data-t="276">Callback Address ופורט של מחשב המשרד (ברשת ובסלולר)</span></label><a href="#" class="more" data-jump-local="fm-panel" data-t="277">הסבר מלא</a></li>
+<li class="check-row"><label style="display:flex;align-items:flex-start;gap:12px;width:100%"><input type="checkbox" data-flow="4"><span class="check-text" data-t="278">Remote Up/Download מסומן (General Settings)</span></label><a href="#" class="more" data-jump-local="fm-panel" data-t="279">הסבר מלא</a></li>
+<li class="check-row"><label style="display:flex;align-items:flex-start;gap:12px;width:100%"><input type="checkbox" data-flow="5"><span class="check-text" data-t="280">בתוכנה (הגדרות): קוד הטענה ייחודי, פורט האזנה פתוח בראוטר ובחומת האש, "החל"</span></label><a href="#" class="more" data-jump-local="fm-settings" data-t="281">הסבר מלא</a></li>
+<li class="check-row"><label style="display:flex;align-items:flex-start;gap:12px;width:100%"><input type="checkbox" data-flow="6"><span class="check-text" data-t="282">לקוחות ← חדש ← סוג המערכת (גרסת Israel) ← פרטי לקוח ← שמור</span></label><a href="#" class="more" data-jump-local="fm-work" data-t="283">הסבר מלא</a></li>
+<li class="check-row"><label style="display:flex;align-items:flex-start;gap:12px;width:100%"><input type="checkbox" data-flow="7"><span class="check-text" data-t="284">צמד: קוד צימוד מהמקלדת (לחיצה ארוכה על 8) – לחיבורי ענן בהמשך</span></label><a href="#" class="more" data-jump-local="fm-cloud" data-t="285">הסבר מלא</a></li>
+<li class="check-row"><label style="display:flex;align-items:flex-start;gap:12px;width:100%"><input type="checkbox" data-flow="8"><span class="check-text" data-t="286">חיבור (רשת או ענן), ובפינה העליונה "מחובר – טכנאי ראשי"</span></label><a href="#" class="more" data-jump-local="fm-net" data-t="287">הסבר מלא</a></li>
+<li class="check-row"><label style="display:flex;align-items:flex-start;gap:12px;width:100%"><input type="checkbox" data-flow="9"><span class="check-text" data-t="288">קריאה ← כל הפרמטרים</span></label><a href="#" class="more" data-jump-local="fm-work" data-t="289">הסבר מלא</a></li>
+<li class="check-row"><label style="display:flex;align-items:flex-start;gap:12px;width:100%"><input type="checkbox" data-flow="10"><span class="check-text" data-t="290">תכנות: משתמשים, אזורים, יציאות, מוני זמן, תקשורת, מוקדים ואנשי קשר</span></label><a href="#" class="more" data-jump-local="fm-work" data-t="291">הסבר מלא</a></li>
+<li class="check-row"><label style="display:flex;align-items:flex-start;gap:12px;width:100%"><input type="checkbox" data-flow="11"><span class="check-text" data-t="292">כתיבה (בכתיבה הראשונה יורד גם קוד ההטענה), ואז שמור והתנתק</span></label><a href="#" class="more" data-jump-local="fm-work" data-t="293">הסבר מלא</a></li>
+<li class="check-row"><label style="display:flex;align-items:flex-start;gap:12px;width:100%"><input type="checkbox" data-flow="12"><span class="check-text" data-t="294">במקלדת: Tests &amp; Diagnostics ← Communication Tests – מוקד, ענן פימא, אינטרנט ועוצמת סלולר</span></label><a href="#" class="more" data-jump-local="fm-diag" data-t="295">הסבר מלא</a></li>
+</ul>
+</div>
+</details>
 
-    
-    <details class="section" id="f-cloud">
-      <summary>
-        <span class="sicon"><svg><use href="#i-app"/></svg></span>
-        <span class="stitle">חיבור דרך ענן פימא</span>
-        <span class="chev"><svg><use href="#i-chev"/></svg></span>
-      </summary>
-      <div class="sbody">
-        <p>בענן לא צריך הפניית פורטים. מצמדים פעם אחת את החשבון לרכזת של הלקוח, ואישור המשתמש נדרש רק בחיבור הראשון.</p>
-        <h4>צימוד (פעם אחת לכל לקוח)</h4>
-        <ol class="steps">
-          <li>בלקוח הפעיל לוחצים <b>צמד</b>. נפתח חלון <b>צימוד לענן</b>.</li>
-          <li>במקלדת הלקוח: לחיצה ארוכה על <b>8</b>, קוד המשתמש הראשי. מוצג מסך "צימוד לענן" עם קוד.</li>
-          <li>מקלידים את הקוד בחלון בתוכנה ולוחצים <b>אשר</b>. בצימוד מוצלח הכפתור מתחלף ל-<b>בטל צימוד</b>.</li>
-        </ol>
-        <h4>התחברות</h4>
-        <ol class="steps">
-          <li>לוחצים <b>ענן</b>. בחלון מופיעה כתובת הענן (application.pimalink.com); מקלידים קוד הטענה או קוד טכנאי ולוחצים <b>התחבר</b>.</li>
-          <li>אם מתחברים עם קוד טכנאי, או ש-Remote Up/Download לא מופעל: הלקוח לוחץ "שירות מרחוק ← <b>אפשר גישה עכשיו</b>" לפני כל חיבור.</li>
-          <li>החלון מציג Status. כשהחיבור נוצר, בפינה העליונה מופיע <b>מחובר – טכנאי ראשי</b>.</li>
-        </ol>
-        <p class="dim">קוד הצימוד תקף לכמה דקות בלבד. אם עבר הזמן, מבקשים מהלקוח קוד חדש.</p>
-      </div>
-    </details>
+<details class="section" id="fm-diag">
+<summary><span class="sicon"><svg><use href="#i-fault"/></svg></span><span class="stitle" data-t="324">אבחון, יומן ושדרוג קושחה</span><span class="chev"><svg><use href="#i-chev"/></svg></span></summary>
+<div class="sbody">
+<h4 data-t="298">אבחון תקלה מרחוק, שלב אחר שלב</h4>
+<ol class="steps">
+<li data-t="299">מתחברים לרכזת ולוחצים <b>קריאה ← מצב מערכת</b>. בודקים אילו תקלות פעילות עכשיו.</li>
+<li data-t="300">לוחצים <b>קריאה ← יומן ארועים</b> ומחפשים מתי התקלה התחילה ומה קרה לפניה, למשל נפילת מתח לפני סוללה חלשה.</li>
+<li data-t="301">אם התקלה בתקשורת או במתח, מבקשים ממי שנמצא באתר להריץ את הבדיקה המתאימה מהטבלה למטה.</li>
+<li data-t="302">מתקנים, קוראים שוב את מצב המערכת, ומוודאים שהתקלה נעלמה.</li>
+<li data-t="303">רוצים לדעת מה נעשה בתוכנה ומתי? בלשונית <b>כלים</b> יש יומן של כל הפעולות.</li>
+</ol>
+<h4 data-t="304">בדיקות במקלדת (Tests &amp; Diagnostics)</h4>
+<div class="tblwrap"><table class="data" id="fmDiagTable"><thead><tr><th style="width:34%" data-t="305">בדיקה</th><th data-t="306">מה היא נותנת</th></tr></thead><tbody>
+<tr><td data-t="307">Communication Tests ← CMS 1–3</td><td data-t="308">שליחת דיווח בדיקה למוקד, עם תצוגת התקשורת על המסך</td></tr>
+<tr><td data-t="309">Communication Tests ← PIMA cloud</td><td data-t="310">בדיקת כתובת הענן</td></tr>
+<tr><td data-t="311">Communication Tests ← Cellular signal</td><td data-t="312">עוצמת קליטה באחוזים. <b>מתחת ל-50</b> – להזיז את המערכת או את האנטנה</td></tr>
+<tr><td data-t="313">Communication Tests ← Internet test</td><td data-t="314">בדיקת חיבור האינטרנט. כשל = אין מוקד ואין ענן. לבדוק את הראוטר</td></tr>
+<tr><td>Communications Monitor</td><td data-t="315">צפייה בתעבורת התקשורת בזמן אמת בערוץ שנבחר, בזמן שמפעילים אירועים</td></tr>
+<tr><td>Power Diagnostics</td><td data-t="316">מתח וזרם של מרחיבים, מקלדות, מצבר וצריכת הרכזת</td></tr>
+</tbody></table></div>
+<h4 data-t="317">שדרוג קושחה</h4>
+<div class="callout warn"><svg><use href="#i-warn"/></svg><div data-t="318"><b>לפני שדרוג:</b> קוראים את כל הפרמטרים ושומרים את החשבון. מוודאים שיש ברכזת מתח רשת תקין ומצבר טעון, ולא מנתקים מתח או תקשורת באמצע. לגבי שדרוג בסלולר, מדריך התכנות מפנה להתייעצות עם תמיכת פימא.</div></div>
+<ul>
+<li data-t="319"><b>מהתוכנה:</b> מתחברים לרכזת ולוחצים <b>שדרוג Firmware</b>. מדריכי פימא שבידינו לא מפרטים את המסכים, ולכן אם משהו לא ברור עוצרים ופונים לתמיכת פימא.</li>
+<li data-t="320"><b>מהמקלדת:</b> תפריט משתמש ← שירות מרחוק ← Upgrade/Update, ובוחרים קושחה, שפה או לוגו, ברשת או בסלולר.</li>
+<li data-t="321"><b>גרסה ישנה בלי האפשרות הזו:</b> שירות מרחוק ← ברשת או בערוץ סלולרי, מקלידים <code>1ADGJ:10020</code> ולוחצים התחבר.</li>
+<li data-t="322"><b>אחרי השדרוג:</b> מתחברים שוב, בודקים את הגרסה בשורת הכותרת, ומוודאים שההגדרות נשמרו.</li>
+</ul>
+</div>
+</details>
 
-    
-    <details class="section" id="f-work">
-      <summary>
-        <span class="sicon"><svg><use href="#i-reset"/></svg></span>
-        <span class="stitle">חשבונות, קריאה וכתיבה</span>
-        <span class="chev"><svg><use href="#i-chev"/></svg></span>
-      </summary>
-      <div class="sbody">
-        <div class="callout crit"><svg><use href="#i-warn"/></svg><div><b>לפני כל שינוי קוראים את ההגדרות מהרכזת</b> (קריאה ← כל הפרמטרים). יש פרמטרים שלא תרצו לדרוס בכתיבה, כמו קוד המשתמש הראשי וקוד הטכנאי. חלופה: לכתוב רק פרמטרים נבחרים.</div></div>
-        <h4>חשבון חדש</h4>
-        <ol class="steps">
-          <li>לשונית <b>לקוחות</b> ← <b>חדש</b>.</li>
-          <li>בוחרים את סוג המערכת מהרשימה ולוחצים <b>אשר</b>: Force 144, Force 32, Force LITE, Force 16, Vision, Teken 1337 (מערכת תקן). לרוב הדגמים יש גרסת <b>Israel</b> וגרסת STD – להתקנות בארץ בוחרים Israel.</li>
-          <li>במסך פרטי לקוח ממלאים שם פרטי, שם משפחה, כתובת, טלפונים ותאריך התקנה, ולוחצים <b>שמור</b>.</li>
-        </ol>
-        <h4>קריאה וכתיבה</h4>
-        <div class="tblwrap">
-          <table class="data" style="min-width:0" id="fmRwTable">
-            <thead><tr><th style="width:36%">פעולה</th><th>מה היא עושה</th></tr></thead>
-            <tbody>
-              <tr><td>קריאה ← כל האפשרויות</td><td>קריאה של הכול: פרמטרים, מצב ויומן</td></tr>
-              <tr><td>קריאה ← כל הפרמטרים</td><td>כל ההגדרות מהרכזת</td></tr>
-              <tr><td>קריאה ← מצב מערכת</td><td>המצב הנוכחי של הרכזת</td></tr>
-              <tr><td>קריאה ← יומן ארועים</td><td>עד 250 האירועים האחרונים</td></tr>
-              <tr><td>קריאה / כתיבה ← פרמטרים נבחרים</td><td>רק הפרמטרים שסומנו. מסמנים עם Ctrl ולחיצה על השדות, גם בכמה מסכים</td></tr>
-              <tr><td>כתיבה ← כל הפרמטרים</td><td>כתיבת כל ההגדרות לרכזת. הכתיבה הראשונה מורידה גם את קוד ההטענה</td></tr>
-            </tbody>
-          </table>
-        </div>
-        <h4>ייצוא, ייבוא וכלים</h4>
-        <ul>
-          <li><b>יצא</b> – שמירת החשבון כקובץ Excel. מופיע "הסתיים בהצלחה". לפי מדריך פימא, הקובץ מוגן בסיסמה – לשמור אותה.</li>
-          <li><b>יבא</b> – יצירת חשבון מקובץ. שימושי לתבניות, למשל תבנית לכל סוג התקנה.</li>
-          <li><b>שלח</b> – שליחת החשבון במייל בלחיצה אחת.</li>
-          <li>לשונית <b>כלים</b> – יומן כל פעולות התוכנה (התחברות, קריאה, כתיבה, שמירה, מי ומתי), ו-<b>שחרר נעילה לקוחות</b> כשקובץ החשבונות משותף ברשת ננעל אחרי סגירה בלי שמירה. מה שלא נשמר אובד.</li>
-        </ul>
-      </div>
-    </details>
-
-    
-    <details class="section" id="f-flow">
-      <summary>
-        <span class="sicon"><svg><use href="#i-check"/></svg></span>
-        <span class="stitle">צ'ק ליסט הפעלה ראשונית עם התוכנה</span>
-        <span class="chev"><svg><use href="#i-chev"/></svg></span>
-      </summary>
-      <div class="sbody">
-        <p class="dim">לרכזת חדשה שכבר חוברה לרשת או לסלולר. השלבים 1–4 נעשים במקלדת באתר.</p>
-        <div class="progress-wrap">
-          <div class="progress-track"><div class="progress-fill" id="fmFlowFill"></div></div>
-          <div class="progress-label"><span><b id="fmFlowDone">0</b> מתוך <span id="fmFlowTotal">12</span> הושלמו</span><button type="button" class="reset-btn" id="fmFlowReset">איפוס</button></div>
-        </div>
-        <ul class="checklist" id="fmFlowChecklist">
-          <li class="check-row"><label style="display:flex;align-items:flex-start;gap:12px;width:100%"><input type="checkbox" data-flow="1"><span class="check-text">כניסה ראשונה עם 5555 והגדרת קוד משתמש ראשי וקוד טכנאי חדשים</span></label></li>
-          <li class="check-row"><label style="display:flex;align-items:flex-start;gap:12px;width:100%"><input type="checkbox" data-flow="2"><span class="check-text">Network Settings: מחובר לרשת, ‏DHCP או IP קבוע. לצאת מתפריט הטכנאי כדי שיחול</span></label></li>
-          <li class="check-row"><label style="display:flex;align-items:flex-start;gap:12px;width:100%"><input type="checkbox" data-flow="3"><span class="check-text">Callback Address ופורט של מחשב המשרד (ברשת ובסלולר)</span></label></li>
-          <li class="check-row"><label style="display:flex;align-items:flex-start;gap:12px;width:100%"><input type="checkbox" data-flow="4"><span class="check-text">Remote Up/Download מסומן (General Settings)</span></label></li>
-          <li class="check-row"><label style="display:flex;align-items:flex-start;gap:12px;width:100%"><input type="checkbox" data-flow="5"><span class="check-text">בתוכנה (הגדרות): קוד הטענה ייחודי, פורט האזנה פתוח בראוטר ובחומת האש, "החל"</span></label></li>
-          <li class="check-row"><label style="display:flex;align-items:flex-start;gap:12px;width:100%"><input type="checkbox" data-flow="6"><span class="check-text">לקוחות ← חדש ← סוג המערכת (גרסת Israel) ← פרטי לקוח ← שמור</span></label></li>
-          <li class="check-row"><label style="display:flex;align-items:flex-start;gap:12px;width:100%"><input type="checkbox" data-flow="7"><span class="check-text">צמד: קוד צימוד מהמקלדת (לחיצה ארוכה על 8) – לחיבורי ענן בהמשך</span></label></li>
-          <li class="check-row"><label style="display:flex;align-items:flex-start;gap:12px;width:100%"><input type="checkbox" data-flow="8"><span class="check-text">חיבור (רשת או ענן), ובפינה העליונה "מחובר – טכנאי ראשי"</span></label></li>
-          <li class="check-row"><label style="display:flex;align-items:flex-start;gap:12px;width:100%"><input type="checkbox" data-flow="9"><span class="check-text">קריאה ← כל הפרמטרים</span></label></li>
-          <li class="check-row"><label style="display:flex;align-items:flex-start;gap:12px;width:100%"><input type="checkbox" data-flow="10"><span class="check-text">תכנות: משתמשים, אזורים, יציאות, מוני זמן, תקשורת, מוקדים ואנשי קשר</span></label></li>
-          <li class="check-row"><label style="display:flex;align-items:flex-start;gap:12px;width:100%"><input type="checkbox" data-flow="11"><span class="check-text">כתיבה (בכתיבה הראשונה יורד גם קוד ההטענה), ואז שמור והתנתק</span></label></li>
-          <li class="check-row"><label style="display:flex;align-items:flex-start;gap:12px;width:100%"><input type="checkbox" data-flow="12"><span class="check-text">במקלדת: Tests &amp; Diagnostics ← Communication Tests – מוקד, ענן פימא, אינטרנט ועוצמת סלולר</span></label></li>
-        </ul>
-      </div>
-    </details>
-
-    
-    <details class="section" id="f-diag">
-      <summary>
-        <span class="sicon"><svg><use href="#i-fault"/></svg></span>
-        <span class="stitle">אבחון, יומן ושדרוג קושחה</span>
-        <span class="chev"><svg><use href="#i-chev"/></svg></span>
-      </summary>
-      <div class="sbody">
-        <h4>בתוכנה</h4>
-        <ul>
-          <li><b>קריאה ← מצב מערכת</b> – המצב הנוכחי מהרכזת.</li>
-          <li><b>קריאה ← יומן ארועים</b> – עד 250 האירועים האחרונים.</li>
-          <li><b>שדרוג Firmware</b> – שדרוג קושחת הרכזת.</li>
-          <li><b>כלים</b> – יומן הפעולות של התוכנה עצמה, לבדיקה מה נעשה ומתי.</li>
-        </ul>
-        <h4>במקלדת (Tests &amp; Diagnostics) – משלים לאבחון מרחוק</h4>
-        <div class="tblwrap">
-          <table class="data" id="fmDiagTable">
-            <thead><tr><th style="width:30%">בדיקה</th><th>מה היא נותנת</th></tr></thead>
-            <tbody>
-              <tr><td>Communication Tests ← CMS 1–3</td><td>שליחת דיווח בדיקה למוקד, עם תצוגת התקשורת על המסך</td></tr>
-              <tr><td>Communication Tests ← PIMA cloud</td><td>בדיקת כתובת הענן</td></tr>
-              <tr><td>Communication Tests ← Cellular signal</td><td>עוצמת קליטה באחוזים. <b>מתחת ל-50</b> – להזיז את המערכת או את האנטנה</td></tr>
-              <tr><td>Communication Tests ← Internet test</td><td>בדיקת חיבור האינטרנט. כשל = אין מוקד ואין ענן. לבדוק את הראוטר</td></tr>
-              <tr><td>Communications Monitor</td><td>צפייה בתעבורת התקשורת בזמן אמת בערוץ שנבחר, בזמן שמפעילים אירועים</td></tr>
-              <tr><td>Power Diagnostics</td><td>מתח וזרם של מרחיבים, מקלדות, מצבר וצריכת הרכזת</td></tr>
-            </tbody>
-          </table>
-        </div>
-        <h4>שדרוג מרחוק מהמקלדת</h4>
-        <p>תפריט משתמש ← שירות מרחוק ← Upgrade/Update: קושחה, שפה או לוגו, ברשת או בסלולר. בגרסאות ישנות בלי האפשרות הזו: שירות מרחוק ← ברשת או בערוץ סלולרי, כתובת <code>1ADGJ:10020</code> ו-התחבר.</p>
-      </div>
-    </details>
-
-    
-    <details class="section" id="f-faults">
-      <summary>
-        <span class="sicon"><svg><use href="#i-warn"/></svg></span>
-        <span class="stitle">תקלות חיבור ותכנות נפוצות</span>
-        <span class="chev"><svg><use href="#i-chev"/></svg></span>
-      </summary>
-      <div class="sbody">
-        <p class="dim">הטבלה מסכמת את התנאים שמופיעים במדריכי פימא ובסרטון. פימא לא נותנת תמיכה בראוטרים ובהפניית פורטים.</p>
-        <div class="tblwrap">
-          <table class="data" id="fmFaultTable">
-            <thead><tr><th style="width:28%">תקלה</th><th>מה בודקים ומה עושים</th></tr></thead>
-            <tbody>
-              <tr><td>"לחץ והמתן לחיבור" נגמר בלי חיבור</td><td>הלקוח לחץ "התחבר" בתוך 120 השניות? Callback Address או IP:Port שהוקלד הם הכתובת החיצונית הנכונה (או ה-URL)? הפורט זהה לפורט ההאזנה בתוכנה?</td></tr>
-              <tr><td>הרכזת לא מגיעה למחשב במשרד</td><td>הפניית פורט בראוטר של המשרד אל המחשב; פורט ההאזנה פתוח בחומת האש של Windows; לרכזת יש אינטרנט (Internet test במקלדת)</td></tr>
-              <tr><td>החיבור נדחה / נדרש אישור בכל פעם</td><td>Remote Up/Download לא מסומן, או שמתחברים עם קוד טכנאי במקום קוד הטענה. הלקוח לוחץ "אפשר גישה עכשיו" – תקף 5 דקות</td></tr>
-              <tr><td>Remote Up/Download מסומן ועדיין נדרש אישור</td><td>הפרמטר חל רק אחרי הורדה אחת לפחות. בחיבור הראשון צריך אישור</td></tr>
-              <tr><td>קוד ההטענה לא מתקבל</td><td>הקוד נקבע רק בתוכנה ויורד לרכזת בכתיבה הראשונה. לוודא שנעשתה כתיבה, שהקוד ייחודי, שאינו מתחיל באותן 4 ספרות כמו קוד אחר, ושאינו 1234 או 5555</td></tr>
-              <tr><td>אין לי קוד טכנאי</td><td>עם 1234 ו"אישור לטכנאי" מהלקוח אפשר רק להגדיר מוקד חדש (אם יש פנוי). לקבל את הקוד מהטכנאי הקודם או מהלקוח</td></tr>
-              <tr><td>צימוד לענן נכשל</td><td>קוד הצימוד פג אחרי כמה דקות – לבקש חדש; לרכזת יש חיבור לענן (Communication Tests ← PIMA cloud); כתובת הענן בתוכנה application.pimalink.com וברכזת force.pimalink.com לא שונו</td></tr>
-              <tr><td>כפתור "ענן" לא זמין</td><td>החשבון עוד לא צומד. קודם "צמד"</td></tr>
-              <tr><td>שינוי DHCP / IP לא נקלט</td><td>ההגדרה חלה רק אחרי יציאה מתפריט הטכנאי</td></tr>
-              <tr><td>בחיבור סלולרי אין קישור</td><td>Cellular Modem = Installed; ‏APN נכון; עוצמת קליטה מעל 50%; Callback Address מוגדר גם בהגדרות הסלולר</td></tr>
-              <tr><td>אחרי כתיבה השתנו קודים ללקוח</td><td>נכתבו כל הפרמטרים בלי קריאה קודם. תמיד קריאה לפני כתיבה, או כתיבת פרמטרים נבחרים בלבד</td></tr>
-              <tr><td>נבחר סוג מערכת לא נכון בחשבון</td><td>לבדוק את הדגם בשורת הכותרת אחרי החיבור, ולפתוח חשבון חדש מהסוג הנכון (Israel / STD)</td></tr>
-              <tr><td>קובץ החשבונות נעול</td><td>כלים ← שחרר נעילה לקוחות. מה שלא נשמר אובד</td></tr>
-              <tr><td>שדרוג קושחה לא מופיע בתפריט המקלדת</td><td>גרסה ישנה: שירות מרחוק ← ברשת/בערוץ סלולרי ← <code>1ADGJ:10020</code> ← התחבר</td></tr>
-            </tbody>
-          </table>
-        </div>
-        <div class="callout info"><svg><use href="#i-info"/></svg><div>לפני פנייה לתמיכת פימא בנושא רשת צריך: רשת שעובדת, IP ופורט מוגדרים מראש, וכל נתוני הרשת (Gateway, Netmask, פורטים). תמיכת פימא: <b dir="ltr">support@pima-alarms.com</b> · <b dir="ltr">+972-3-650-6414</b></div></div>
-      </div>
-    </details>
-
-    <footer>
-      <div class="wrap">
-        <div>מדריך לטכנאי LasCom Technology Solutions · מבוסס על <a href="https://www.pima-alarms.com/wp-content/uploads/Force-Manager-Quick-Guide-XX-en-A2-Jun-2019.pdf">Force Manager Quick Guide</a> (A2, 06/2019), <a href="https://www.pima-alarms.com/wp-content/uploads/Technician-Programming-Force-Vision-en.pdf">FORCE &amp; VISION Programming Guide</a> (D4, 03/2024), <a href="https://www.pima-alarms.com/wp-content/uploads/Force-User-IL-he-C2-Sep-2019.pdf">מדריך המשתמש FORCE בעברית</a> (C2, 09/2019) ו<a href="https://youtu.be/VFTMJNpzti4" target="_blank" rel="noopener">סרטון ההדרכה של פימא</a> (09/2020)</div>
-        <div>לנושאים שאינם מכוסים כאן: תמיכת פימא</div>
-      </div>
-    <div>© LasCom Technology Solutions · אין להעתיק או להפיץ ללא אישור</div></footer>
-  </section>
+<details class="section" id="fm-faults">
+<summary><span class="sicon"><svg><use href="#i-warn"/></svg></span><span class="stitle" data-t="365">תקלות חיבור ותכנות נפוצות</span><span class="chev"><svg><use href="#i-chev"/></svg></span></summary>
+<div class="sbody">
+<h4 data-t="325">הרכזת לא מתחברת ברשת? בודקים לפי הסדר</h4>
+<ol class="steps">
+<li data-t="326"><b>אינטרנט באתר:</b> Internet test במקלדת עובר? אם לא, הבעיה ברשת של הלקוח.</li>
+<li data-t="327"><b>כתובת ופורט:</b> ה-Callback Address ברכזת היא הכתובת <b>החיצונית</b> של המשרד? הפורט זהה לפורט ההאזנה בתוכנה?</li>
+<li data-t="328"><b>תזמון:</b> הלקוח לחץ "התחבר" בתוך 120 השניות של ההמתנה?</li>
+<li data-t="329"><b>חומת אש:</b> יש כלל נכנס פתוח לפורט במחשב?</li>
+<li data-t="330"><b>ראוטר המשרד:</b> הפורט מופנה לכתובת הפנימית הנוכחית של המחשב?</li>
+<li data-t="331">עדיין לא עובד? מתחברים <a href="#" data-jump-local="fm-cloud">דרך הענן</a>. שם אין צורך בפורטים.</li>
+</ol>
+<h4 data-t="332">טבלת תקלות</h4>
+<div class="tblwrap"><table class="data" id="fmFaultTable"><thead><tr><th style="width:30%" data-t="333">תקלה</th><th data-t="334">מה בודקים ומה עושים</th></tr></thead><tbody>
+<tr><td data-t="335">"לחץ והמתן לחיבור" נגמר בלי חיבור</td><td data-t="336">הלקוח לחץ "התחבר" בתוך 120 השניות? Callback Address או IP:Port שהוקלד הם הכתובת החיצונית הנכונה (או ה-URL)? הפורט זהה לפורט ההאזנה בתוכנה?</td></tr>
+<tr><td data-t="337">הרכזת לא מגיעה למחשב במשרד</td><td data-t="338">הפניית פורט בראוטר של המשרד אל המחשב; פורט ההאזנה פתוח בחומת האש של Windows; לרכזת יש אינטרנט (Internet test במקלדת)</td></tr>
+<tr><td data-t="339">החיבור נדחה / נדרש אישור בכל פעם</td><td data-t="340">Remote Up/Download לא מסומן, או שמתחברים עם קוד טכנאי במקום קוד הטענה. הלקוח לוחץ "אפשר גישה עכשיו" – תקף 5 דקות</td></tr>
+<tr><td data-t="341">Remote Up/Download מסומן ועדיין נדרש אישור</td><td data-t="342">הפרמטר חל רק אחרי הורדה אחת לפחות. בחיבור הראשון צריך אישור</td></tr>
+<tr><td data-t="343">קוד ההטענה לא מתקבל</td><td data-t="344">הקוד נקבע רק בתוכנה ויורד לרכזת בכתיבה הראשונה. לוודא שנעשתה כתיבה, שהקוד ייחודי, שאינו מתחיל באותן 4 ספרות כמו קוד אחר, ושאינו 1234 או 5555</td></tr>
+<tr><td data-t="345">אין לי קוד טכנאי</td><td data-t="346">עם 1234 ו"אישור לטכנאי" מהלקוח אפשר רק להגדיר מוקד חדש (אם יש פנוי). לקבל את הקוד מהטכנאי הקודם או מהלקוח</td></tr>
+<tr><td data-t="347">צימוד לענן נכשל</td><td data-t="348">קוד הצימוד פג אחרי כמה דקות – לבקש חדש; לרכזת יש חיבור לענן (Communication Tests ← PIMA cloud); כתובת הענן בתוכנה application.pimalink.com וברכזת force.pimalink.com לא שונו</td></tr>
+<tr><td data-t="349">כפתור "ענן" לא זמין</td><td data-t="350">החשבון עוד לא צומד. קודם "צמד"</td></tr>
+<tr><td data-t="351">שינוי DHCP / IP לא נקלט</td><td data-t="352">ההגדרה חלה רק אחרי יציאה מתפריט הטכנאי</td></tr>
+<tr><td data-t="353">בחיבור סלולרי אין קישור</td><td data-t="354">Cellular Modem = Installed; ‏APN נכון; עוצמת קליטה מעל 50%; Callback Address מוגדר גם בהגדרות הסלולר</td></tr>
+<tr><td data-t="355">אחרי כתיבה השתנו קודים ללקוח</td><td data-t="356">נכתבו כל הפרמטרים בלי קריאה קודם. תמיד קריאה לפני כתיבה, או כתיבת פרמטרים נבחרים בלבד</td></tr>
+<tr><td data-t="357">נבחר סוג מערכת לא נכון בחשבון</td><td data-t="358">לבדוק את הדגם בשורת הכותרת אחרי החיבור, ולפתוח חשבון חדש מהסוג הנכון (Israel / STD)</td></tr>
+<tr><td data-t="359">קובץ החשבונות נעול</td><td data-t="360">כלים ← שחרר נעילה לקוחות. מה שלא נשמר אובד</td></tr>
+<tr><td data-t="361">שדרוג קושחה לא מופיע בתפריט המקלדת</td><td data-t="362">גרסה ישנה: שירות מרחוק ← ברשת/בערוץ סלולרי ← <code>1ADGJ:10020</code> ← התחבר</td></tr>
+</tbody></table></div>
+<div class="callout info"><svg><use href="#i-info"/></svg><div data-t="363">לפני פנייה לתמיכת פימא בנושא רשת צריך: רשת שעובדת, IP ופורט מוגדרים מראש, וכל נתוני הרשת (Gateway, Netmask, פורטים). תמיכת פימא: <b dir="ltr">support@pima-alarms.com</b> · <b dir="ltr">+972-3-650-6414</b></div></div>
+</div>
+</details>
+<footer><div class="wrap"><div data-t="371">מדריך לטכנאי LasCom Technology Solutions · מבוסס על <a href="https://www.pima-alarms.com/wp-content/uploads/Force-Manager-Quick-Guide-XX-en-A2-Jun-2019.pdf">Force Manager Quick Guide</a> (A2, 06/2019), <a href="https://www.pima-alarms.com/wp-content/uploads/Technician-Programming-Force-Vision-en.pdf">FORCE &amp; VISION Programming Guide</a> (D4, 03/2024), <a href="https://www.pima-alarms.com/wp-content/uploads/Force-User-IL-he-C2-Sep-2019.pdf">מדריך המשתמש FORCE בעברית</a> (C2, 09/2019) ו<a href="https://youtu.be/VFTMJNpzti4" target="_blank" rel="noopener">סרטון ההדרכה של פימא</a> (09/2020)</div><div data-t="372">לנושאים שאינם מכוסים כאן: תמיכת פימא</div></div><div data-ui="copy">© LasCom Technology Solutions · אין להעתיק או להפיץ ללא אישור</div></footer>
+</section>
 
   
   <section id="guide-risco-cs" class="wrap guide" hidden>
@@ -2613,7 +2596,7 @@
         <div>מדריך לטכנאי LasCom Technology Solutions · מבוסס על <a href="https://www.casmarglobal.com/media/akeneo_connector/media_files/U/G/UG_Configuration_Software_Installation_and_User_Manual_WEB_545f.pdf">RISCO Configuration Software Installation &amp; User Guide</a> (5IN1159 H, 11/2022) ועל מדריך ההתקנה של LightSYS Plus (5IN2932 D)</div>
         <div>לנושאים שאינם מכוסים כאן: מדריך התוכנה המלא או תמיכת RISCO</div>
       </div>
-    <div>© LasCom Technology Solutions · אין להעתיק או להפיץ ללא אישור</div></footer>
+    <div data-ui="copy">© LasCom Technology Solutions · אין להעתיק או להפיץ ללא אישור</div></footer>
   </section>
 
   
@@ -2976,7 +2959,7 @@
         <div>מדריך לטכנאי LasCom Technology Solutions · מבוסס על <a href="https://assets.hikvision.com/prd/public/all/doc/m000066817/UD29510B-B_Baseline_DS-KD8003-Series-Module-Door-Station_User-Manual_V2.2.76_20240819.pdf" target="_blank" rel="noopener">DS-KD8003 Series User Manual</a> (V2.2.76, 08/2024), <a href="https://assets.hikvision.com/prd/public/all/doc/m000059543/UD28082B-A_DS-KH6320-WTDE1-Series-Network-Indoor-Station_Configuration-Guide_V1.1_20230214.pdf" target="_blank" rel="noopener">DS-KH6320 Series Configuration Guide</a> (V1.1, 02/2023) ומדריך מודול המקלדת DS-KD-KP</div>
         <div>סעיפים שלא אומתו מסומנים בגוף המדריך. שמות התפריטים עשויים להשתנות לפי גרסת הקושחה.</div>
       </div>
-    <div>© LasCom Technology Solutions · אין להעתיק או להפיץ ללא אישור</div></footer>
+    <div data-ui="copy">© LasCom Technology Solutions · אין להעתיק או להפיץ ללא אישור</div></footer>
   </section>
 
   
@@ -3404,7 +3387,7 @@
         <div>מדריך לטכנאי LasCom Technology Solutions · מבוסס על <a href="https://www.rosarioseguridad.com.ar/admin/archivos/1334-manual-DS-K262XX%20Series%20Access%20Controller_User%20Manual_V1.3_20250322.pdf" target="_blank" rel="noopener">DS-K262XX Series Access Controller User Manual</a> (V1.3, 03/2025) ועל דף המוצר של DS-K2624X(P)</div>
         <div>סעיפים שלא אומתו מסומנים בגוף המדריך. שמות התפריטים עשויים להשתנות לפי גרסת הקושחה.</div>
       </div>
-    <div>© LasCom Technology Solutions · אין להעתיק או להפיץ ללא אישור</div></footer>
+    <div data-ui="copy">© LasCom Technology Solutions · אין להעתיק או להפיץ ללא אישור</div></footer>
   </section>
 
   <section id="guide-paradox-evohd" class="wrap guide" hidden>
@@ -4270,7 +4253,7 @@
         <div>מדריך לטכנאי LasCom Technology Solutions · מבוסס על EVOHD+ Installation Guide ו-EVOHD+ Programming Guide של Paradox (‏© 2022)</div>
         <div>רצפי הקשה של המשתמש מסומנים "לאמת" — לפי מדריך המשתמש של המקלדת (LCD Keypad System Manager's Manual).</div>
       </div>
-    <div>© LasCom Technology Solutions · אין להעתיק או להפיץ ללא אישור</div></footer>
+    <div data-ui="copy">© LasCom Technology Solutions · אין להעתיק או להפיץ ללא אישור</div></footer>
   </section>
 
   
@@ -4830,7 +4813,7 @@
         <div>מדריך לטכנאי LasCom Technology Solutions · עודכן דצמבר 2026. מקורות: GV-AS/EV Controller User's Manual (‏ASEV-S, ‏2026) — פרקים 4, 7, 8, 10; ‏GV-AS2120 Datasheet.</div>
         <div>"המוסכמה שלנו" והמלצות שמסומנות כך הן החלטות שלנו, לא של היצרן. מה שמסומן "לאמת" — לבדוק מול GV-ASManager User's Manual.</div>
       </div>
-    <div>© LasCom Technology Solutions · אין להעתיק או להפיץ ללא אישור</div></footer>
+    <div data-ui="copy">© LasCom Technology Solutions · אין להעתיק או להפיץ ללא אישור</div></footer>
   </section>
 
 </main>
@@ -4838,6 +4821,17 @@
 <script>
 (function(){
   "use strict";
+
+  // ---- languages: Hebrew lives in the page; EN/FR in these tables ----
+  var UI = {"sub":["מדריכי טכנאי","Technician guides","Guides technicien"],"home":["למסך הראשי","Home","Accueil"],"h1":["מדריכי טכנאי — הפעלה ראשונית ופתרון תקלות","Technician guides — first setup and troubleshooting","Guides technicien — mise en service et dépannage"],"intro":[null,"Choose a system to open its guide: wiring and first setup, important codes, and basic fault-finding on site. For complex faults, use the manufacturer's full manual.","Choisissez un système pour ouvrir son guide : raccordement et mise en service, codes importants et dépannage de base sur site. Pour les pannes complexes, consultez le manuel complet du fabricant."],"ph":[null,"Search a system, brand or topic — e.g. BUS, tamper, lock…","Rechercher un système, une marque ou un sujet — ex. : BUS, sabotage, serrure…"],"empty":[null,"No system or topic matches your search.","Aucun système ou sujet ne correspond à votre recherche."],"topics":["נושאים במדריכים","Topics in the guides","Sujets dans les guides"],"ready":["מדריך זמין","Guide available","Guide disponible"],"heonly":["","Hebrew only for now","En hébreu pour l'instant"],"open":["פתיחה","Open","Ouvrir"],"moreT":["מדריכים נוספים","More guides","Autres guides"],"moreD":["מצלמות, תקשורת ועוד — בהמשך","Cameras, networking and more — later","Caméras, réseau et plus — prochainement"],"soon":["בקרוב","Coming soon","Bientôt"],"results":["תוצאות","results","résultats"],"notyet":["","This guide is not translated yet, so it is shown in Hebrew.","Ce guide n'est pas encore traduit ; il est affiché en hébreu."],"copy":["© LasCom Technology Solutions · אין להעתיק או להפיץ ללא אישור","© LasCom Technology Solutions · Do not copy or distribute without permission","© LasCom Technology Solutions · Copie et diffusion interdites sans autorisation"]};
+  var PROD = {"pima-force-vision":["Alarm panels — programming, codes and faults","Centrales d'alarme — programmation, codes et pannes"],"tador-tad611":["Two-wire entry panel — wiring, programming codes and faults","Platine de rue 2 fils — câblage, codes de programmation et pannes"],"tf501":["Standalone keypad — fingerprint, card and code: wiring, programming and faults","Clavier autonome — empreinte, carte et code : câblage, programmation et pannes"],"risco-lightsys":["Alarm panel — wiring, BUS, end-of-line resistors and troubleshooting (includes ProSYS Plus)","Centrale d'alarme — câblage, BUS, résistances de fin de ligne et dépannage (ProSYS Plus inclus)"],"pima-force-manager":["Upload/Download software — network and cloud connection, programming and faults","Logiciel Upload/Download — connexion réseau et cloud, programmation et pannes"],"risco-cs":["Configuration software — USB/IP/cloud connection, first setup, diagnostics and error codes","Logiciel de configuration — connexion USB/IP/cloud, mise en service, diagnostic et codes d'erreur"],"hik-kd8003":["IP intercom — modular door station and indoor screen: wiring, linking and door code","Interphone IP — platine modulaire et écran : câblage, liaison et code d'ouverture"],"hik-k2624x":["4-door access controller — wiring, reader addresses, users and permissions","Contrôleur d'accès 4 portes — câblage, adresses des lecteurs, utilisateurs et droits"],"gv-as2120":["4-door access controller — board map, wiring, web settings, ASManager and faults","Contrôleur d'accès 4 portes — plan de la carte, câblage, réglages web, ASManager et pannes"],"paradox-evohd":["Alarm panel — first setup, section map, codes, reset and faults","Centrale d'alarme — mise en service, plan des sections, codes, réinitialisation et pannes"],};
+  var I18N = {"pima-force-manager":{"1":["FORCE Manager is PIMA's Upload/Download software for FORCE and VISION systems. The technician uses it to:","FORCE Manager est le logiciel Upload/Download de PIMA pour les systèmes FORCE et VISION. Il permet au technicien de :"],"2":["Read and write the system settings – all of them, or only selected parameters","Lire et écrire les réglages du système – tous, ou seulement certains paramètres"],"3":["Read the system status and the event log (up to 250 events)","Lire l'état du système et le journal des événements (jusqu'à 250 événements)"],"4":["Update the system clock and upgrade the firmware","Mettre à l'heure le système et mettre à jour le firmware"],"5":["Manage customer accounts, and export or import them","Gérer les comptes clients, les exporter et les importer"],"6":["<b>The connection always starts from the control panel.<\/b> For security reasons the software cannot \"call\" the panel. On a network, the software waits (\"Wait for call\") and the panel connects to it. Through the PIMA cloud the software can start the connection, but only after pairing and with the master user's approval.","<b>La connexion part toujours de la centrale.<\/b> Pour des raisons de sécurité, le logiciel ne peut pas « appeler » la centrale. En réseau, le logiciel attend (« Wait for call ») et la centrale se connecte à lui. Par le cloud PIMA, le logiciel peut lancer la connexion, mais seulement après l'appairage et avec l'accord de l'utilisateur principal."],"7":["Which connection should I use?","Quelle connexion choisir ?"],"8":["Situation","Situation"],"9":["Best choice","Meilleur choix"],"10":["No access to the office router","Pas d'accès au routeur du bureau"],"11":["<b>PIMA cloud.<\/b> No ports to open or forward. You pair once with the customer's panel","<b>Cloud PIMA.<\/b> Aucun port à ouvrir ni à rediriger. Un seul appairage avec la centrale du client"],"12":["The office has a fixed address and a forwarded port","Le bureau a une adresse fixe et un port redirigé"],"13":["<b>Network.<\/b> The customer presses Connect and the panel reaches your computer","<b>Réseau.<\/b> Le client appuie sur Connect et la centrale joint votre ordinateur"],"14":["Requirements and download","Configuration requise et téléchargement"],"15":["Item","Élément"],"16":["Details","Détails"],"17":["Operating system","Système d'exploitation"],"18":["Windows 7 or 10","Windows 7 ou 10"],"19":["Disk space","Espace disque"],"20":["100 MB","100 Mo"],"21":["Download","Téléchargement"],"22":["Downloads area of the PIMA website, \"FORCE Manager\" (installer login required)","Espace de téléchargement du site PIMA, « FORCE Manager » (compte installateur requis)"],"23":["PIMA video showing the software (Hebrew screens): <a href=\"https://youtu.be/VFTMJNpzti4\" target=\"_blank\" rel=\"noopener\">FORCE Manager installation and use<\/a> (10:14, YouTube).","Vidéo de PIMA montrant le logiciel (écrans en hébreu) : <a href=\"https://youtu.be/VFTMJNpzti4\" target=\"_blank\" rel=\"noopener\">installation et utilisation de FORCE Manager<\/a> (10:14, YouTube)."],"24":["For wiring, keypad codes and hardware faults see the <a href=\"#\" data-open=\"pima-force-vision\">PIMA FORCE / VISION guide<\/a>.","Pour le câblage, les codes clavier et les pannes matérielles, voir le <a href=\"#\" data-open=\"pima-force-vision\">guide PIMA FORCE / VISION<\/a>."],"25":["Based on the FORCE Manager Quick Guide (June 2019), the FORCE/VISION Programming Guide (March 2024), the Hebrew user guide and PIMA's training video (September 2020, version 1.0.0.51). Newer versions may look slightly different. Button names that PIMA's English guide does not list are our translation; the Hebrew name is shown in brackets.","D'après le FORCE Manager Quick Guide (juin 2019), le guide de programmation FORCE/VISION (mars 2024), le guide utilisateur en hébreu et la vidéo de PIMA (septembre 2020, version 1.0.0.51). Les versions plus récentes peuvent différer légèrement. Les boutons sont cités sous leur nom anglais ; ceux qui ne figurent pas dans le guide anglais de PIMA sont traduits par nos soins, avec le nom hébreu entre parenthèses."],"26":["What it does","À quoi il sert"],"27":["What the software does and how it works","À quoi sert le logiciel et comment il fonctionne"],"28":["Installing, step by step","Installation pas à pas"],"29":["<b>Download the software<\/b> from the downloads area of the PIMA website. You need an installer login.","<b>Téléchargez le logiciel<\/b> depuis l'espace de téléchargement du site PIMA. Un compte installateur est nécessaire."],"30":["<b>Run the setup file<\/b> (Force Manager Setup) and choose the setup language.","<b>Lancez le fichier d'installation<\/b> (Force Manager Setup) et choisissez la langue d'installation."],"31":["<b>Follow the wizard.<\/b> Tick the option to create a desktop shortcut, then click Next until it finishes.","<b>Suivez l'assistant.<\/b> Cochez la création d'un raccourci sur le bureau, puis cliquez sur Suivant jusqu'à la fin."],"32":["<b>Open the software for the first time.<\/b> The <b>create administrator account<\/b> screen (צור חשבון מנהל) appears. Type a password twice and click <b>Create account<\/b> (צור חשבון).","<b>Ouvrez le logiciel pour la première fois.<\/b> L'écran de <b>création du compte administrateur<\/b> (צור חשבון מנהל) s'affiche. Tapez deux fois un mot de passe et cliquez sur <b>Create account<\/b> (צור חשבון)."],"33":["<b>Keep the password in a safe place.<\/b> It opens the software itself; it has nothing to do with the codes of the panels.","<b>Conservez ce mot de passe en lieu sûr.<\/b> Il ouvre le logiciel ; il n'a aucun lien avec les codes des centrales."],"34":["<b>Go on to the software settings<\/b> before the first customer connection: Up/Download code and listening port. See <a href=\"#\" data-jump-local=\"fm-settings\">Software settings<\/a>.","<b>Passez aux réglages du logiciel<\/b> avant la première connexion à un client : code Up/Download et port d'écoute. Voir <a href=\"#\" data-jump-local=\"fm-settings\">Réglages du logiciel<\/a>."],"35":["Main tabs","Onglets principaux"],"36":["Tab","Onglet"],"37":["What it contains","Contenu"],"38":["<b>Accounts<\/b> (לקוחות)","<b>Accounts<\/b> (לקוחות)"],"39":["The list of accounts. Toolbar: New, Open, Import, Export, Email, Delete","La liste des comptes. Barre d'outils : New, Open, Import, Export, Email, Delete"],"40":["<b>Current account<\/b> (לקוח פעיל)","<b>Current account<\/b> (לקוח פעיל)"],"41":["The open account: customer details, all programming screens, and the connect, read and write buttons","Le compte ouvert : coordonnées du client, tous les écrans de programmation et les boutons de connexion, de lecture et d'écriture"],"42":["<b>Settings<\/b> (הגדרות)","<b>Settings<\/b> (הגדרות)"],"43":["Settings of the software itself (codes, cloud, listening port and more)","Réglages du logiciel lui-même (codes, cloud, port d'écoute, etc.)"],"44":["<b>Tools<\/b> (כלים)","<b>Tools<\/b> (כלים)"],"45":["The software's activity log and Unlock accounts","Le journal d'activité du logiciel et Unlock accounts (déverrouillage des comptes)"],"46":["<b>Help<\/b> (עזרה)","<b>Help<\/b> (עזרה)"],"47":["Information about the software","Informations sur le logiciel"],"48":["The connection status is shown in the top corner: <b>Offline<\/b> (grey) or <b>Online<\/b> (red). The title bar shows the model and version of the connected panel, for example VISION 1.4.3.","L'état de la connexion s'affiche dans le coin supérieur : <b>Offline<\/b> (gris) ou <b>Online<\/b> (rouge). La barre de titre indique le modèle et la version de la centrale connectée, par exemple VISION 1.4.3."],"49":["Toolbar of the current account","Barre d'outils du compte ouvert"],"50":["Button","Bouton"],"51":["What it does","Fonction"],"52":["Pair / Unpair (צמד / בטל צימוד)","Pair / Unpair (צמד / בטל צימוד)"],"53":["Pairs the account with the panel through the PIMA cloud, or cancels the pairing","Appaire le compte avec la centrale par le cloud PIMA, ou annule l'appairage"],"54":["Cloud (ענן)","Cloud (ענן)"],"55":["Connects to the panel through the cloud (after pairing)","Se connecte à la centrale par le cloud (après l'appairage)"],"56":["Network (רשת)","Network (רשת)"],"57":["Waits for an incoming network connection from the panel","Attend une connexion réseau venant de la centrale"],"58":["Local / Phone (מקומי / טלפון)","Local / Phone (מקומי / טלפון)"],"59":["Other channels (local COM port, modem)","Autres voies de connexion (port COM local, modem)"],"60":["Read (קריאה)","Read (קריאה)"],"61":["All options, all parameters, system status, event log, or selected parameters","Toutes les options, tous les paramètres, état du système, journal des événements ou paramètres sélectionnés"],"62":["Write (כתיבה)","Write (כתיבה)"],"63":["All parameters or selected parameters","Tous les paramètres ou les paramètres sélectionnés"],"64":["Operations (פעולות)","Operations (פעולות)"],"65":["Remote operations on the system","Actions à distance sur le système"],"66":["Firmware upgrade (שדרוג Firmware)","Firmware upgrade (שדרוג Firmware)"],"67":["Upgrades the panel firmware","Met à jour le firmware de la centrale"],"68":["Compare / Check settings (השווה / בדיקת הגדרות)","Compare / Check settings (השווה / בדיקת הגדרות)"],"69":["Compares and checks the settings","Compare et vérifie les réglages"],"70":["Save, Save as…, Export, Email, Close (שמור, שמור כ…, יצא, שלח, סגור)","Save, Save as…, Export, Email, Close (שמור, שמור כ…, יצא, שלח, סגור)"],"71":["Saves the account, exports it to a file, emails it, or closes it","Enregistre le compte, l'exporte dans un fichier, l'envoie par e-mail ou le ferme"],"72":["Disconnect (התנתק)","Disconnect (התנתק)"],"73":["Ends the connection to the panel","Met fin à la connexion avec la centrale"],"74":["The programming tabs on the side (account details, users, zones, outputs, timers, faults, communications, monitoring stations and more) match the technician and user menus of the panel. Clicking a tab opens its sub-tabs.","Les onglets de programmation sur le côté (coordonnées, utilisateurs, zones, sorties, temporisations, défauts, communications, télésurveillance, etc.) correspondent aux menus technicien et utilisateur de la centrale. Un clic sur un onglet ouvre ses sous-onglets."],"75":["Install and screens","Installation"],"76":["Installation, first login and screen layout","Installation, première ouverture et écrans"],"77":["You connect to the panel with one of two codes: the <b>Up/Download code<\/b> or the technician code.","On se connecte à la centrale avec l'un de ces deux codes : le <b>code Up/Download<\/b> ou le code technicien."],"78":["Code","Code"],"79":["Default","Par défaut"],"80":["What to know","À savoir"],"81":["<b>Up/Download code<\/b>","<b>Code Up/Download<\/b>"],"82":["None (set in the software)","Aucun (défini dans le logiciel)"],"83":["Set <b>only in the software<\/b>, in the Settings tab. It is sent to the panel the first time you write any parameter. From then on it connects <b>without the customer's approval<\/b> (if Remote Up/Download is enabled). It does not open locked monitoring-station menus","Se définit <b>uniquement dans le logiciel<\/b>, onglet Settings. Il est envoyé à la centrale lors de la première écriture d'un paramètre. Ensuite, il permet la connexion <b>sans l'accord du client<\/b> (si Remote Up/Download est activé). Il n'ouvre pas les menus de télésurveillance verrouillés"],"84":["<b>Master technician code<\/b>","<b>Code technicien principal<\/b>"],"85":["You can connect with it, but the user must <b>always<\/b> approve (Allow Access Now)","Permet de se connecter, mais l'utilisateur doit <b>toujours<\/b> donner son accord (Allow Access Now)"],"86":["<b>Master user code<\/b>","<b>Code utilisateur principal<\/b>"],"87":["From version 1.3, the first entry with 5555 is where you set a new master user code and a new technician code","À partir de la version 1.3, la première entrée avec 5555 sert à définir un nouveau code utilisateur principal et un nouveau code technicien"],"88":["<b>CMS Lock code<\/b>","<b>Code CMS Lock<\/b> (télésurveillance)"],"89":["None","Aucun"],"90":["Restricts access to the settings of a monitoring station. Connecting with it requires the user's approval","Limite l'accès aux réglages d'un centre de télésurveillance. La connexion avec ce code exige l'accord de l'utilisateur"],"91":["<b>Rules for choosing a code:<\/b> 4 to 6 digits. Every code must be different from every other code in the system, <b>and cannot start with the same 4 digits<\/b> as another code. 1234 and 5555 are reserved. An existing code cannot be viewed or recovered, so write down every new code.","<b>Règles pour choisir un code :<\/b> 4 à 6 chiffres. Chaque code doit être différent de tous les autres codes du système <b>et ne peut pas commencer par les 4 mêmes chiffres<\/b> qu'un autre code. 1234 et 5555 sont réservés. Un code existant ne peut être ni affiché ni récupéré : notez chaque nouveau code."],"92":["Changing the default codes at the keypad (new panel)","Changer les codes par défaut au clavier (centrale neuve)"],"93":["Power up the panel and wait until the main screen appears on the keypad.","Mettez la centrale sous tension et attendez l'écran principal sur le clavier."],"94":["Press <b>5555<\/b>. The codes menu opens with two lines: Master Code and Tech. Code.","Tapez <b>5555<\/b>. Le menu des codes s'ouvre avec deux lignes : Master Code et Tech. Code."],"95":["Press <b>↵<\/b>. The cursor moves to the right of Master Code.","Appuyez sur <b>↵<\/b>. Le curseur se place à droite de Master Code."],"96":["Type a new master user code, 4 to 6 digits. Write it down and ask the customer to keep it somewhere safe.","Tapez un nouveau code utilisateur principal de 4 à 6 chiffres. Notez-le et demandez au client de le garder en lieu sûr."],"97":["Press <b>↵<\/b> to save.","Appuyez sur <b>↵<\/b> pour enregistrer."],"98":["Press the down arrow to reach Tech. Code, then press <b>↵<\/b>.","Descendez avec la flèche jusqu'à Tech. Code, puis appuyez sur <b>↵<\/b>."],"99":["Type a new technician code, 4 to 6 digits, and press <b>↵<\/b> to save.","Tapez un nouveau code technicien de 4 à 6 chiffres et appuyez sur <b>↵<\/b> pour enregistrer."],"100":["Press the back key (<b>↶<\/b>) to exit. From now on, enter the technician menu with the new code.","Appuyez sur la touche retour (<b>↶<\/b>) pour quitter. Désormais, on entre dans le menu technicien avec le nouveau code."],"101":["<b>No technician code and no Up/Download code?<\/b> You can enter 1234, but then you can only set up a new monitoring station, and only if one is free.","<b>Ni code technicien ni code Up/Download ?<\/b> Vous pouvez saisir 1234, mais vous pourrez seulement configurer un nouveau centre de télésurveillance, s'il en reste un de libre."],"102":["Codes","Codes"],"103":["The codes you need to know","Les codes à connaître"],"104":["You do this <b>once per computer<\/b>, before the first customer connection. The <b>Settings<\/b> tab has two screens, opened by the icons on the side: <b>General<\/b> (כללי) and <b>Local<\/b> (מקומי).","À faire <b>une seule fois par ordinateur<\/b>, avant la première connexion à un client. L'onglet <b>Settings<\/b> a deux écrans, ouverts par les icônes sur le côté : <b>General<\/b> (כללי) et <b>Local<\/b> (מקומי)."],"105":["Setting the Up/Download code","Définir le code Up/Download"],"106":["Open the <b>Settings<\/b> tab and choose the <b>General<\/b> screen.","Ouvrez l'onglet <b>Settings<\/b> et choisissez l'écran <b>General<\/b>."],"107":["In the <b>Up/Download code<\/b> field (קוד הטענה), type a code that follows the <a href=\"#\" data-jump-local=\"fm-codes\">code rules<\/a>. Choose one that customers do not use, so it does not clash with an existing code.","Dans le champ <b>Up/Download code<\/b> (קוד הטענה), tapez un code conforme aux <a href=\"#\" data-jump-local=\"fm-codes\">règles des codes<\/a>. Choisissez un code que les clients n'utilisent pas, pour éviter tout conflit."],"108":["Leave <b>Cloud Identifier<\/b> and <b>PIMA Cloud Address<\/b> alone. The identifier is created automatically during pairing, and the address must stay <code>application.pimalink.com<\/code>.","Ne touchez pas à <b>Cloud Identifier<\/b> ni à <b>PIMA Cloud Address<\/b>. L'identifiant est créé automatiquement lors de l'appairage, et l'adresse doit rester <code>application.pimalink.com<\/code>."],"109":["Click <b>Apply<\/b> (החל) to save.","Cliquez sur <b>Apply<\/b> (החל) pour enregistrer."],"110":["Setting the listening port (network connection only)","Définir le port d'écoute (connexion réseau uniquement)"],"111":["In the <b>Settings<\/b> tab, go to the <b>Local<\/b> screen.","Dans l'onglet <b>Settings<\/b>, passez à l'écran <b>Local<\/b>."],"112":["In <b>Network Port<\/b> (פורט האזנה), type a free port number. PIMA's video uses <b>10020<\/b>.","Dans <b>Network Port<\/b> (פורט האזנה), tapez un numéro de port libre. La vidéo de PIMA utilise <b>10020<\/b>."],"113":["Click <b>Apply<\/b> and write the number down. The same port must also be set in the firewall, the router and the panel.","Cliquez sur <b>Apply<\/b> et notez le numéro. Le même port doit être réglé dans le pare-feu, le routeur et la centrale."],"114":["<b>Open the port in the Windows firewall:<\/b> Windows Defender Firewall → Advanced settings → Inbound Rules → New Rule → Port → TCP → the port number → Allow the connection → give it a name and finish.","<b>Ouvrez le port dans le pare-feu Windows :<\/b> Pare-feu Windows Defender → Paramètres avancés → Règles de trafic entrant → Nouvelle règle → Port → TCP → numéro du port → Autoriser la connexion → donnez un nom et terminez."],"115":["<b>Forward the port in the office router<\/b> (Port Forwarding) to the computer's internal IP address. Screens differ between routers, so ask whoever manages the network. The computer needs a fixed internal address, otherwise forwarding stops working when the address changes.","<b>Redirigez le port dans le routeur du bureau<\/b> (Port Forwarding) vers l'adresse IP interne de l'ordinateur. Les écrans varient selon les routeurs : demandez à la personne qui gère le réseau. L'ordinateur doit avoir une adresse interne fixe, sinon la redirection cessera de fonctionner quand l'adresse changera."],"116":["<b>Find the external address<\/b> of the office (IP address or URL). It goes into the panel, with the port, as the Callback Address.","<b>Relevez l'adresse externe<\/b> du bureau (adresse IP ou URL). Avec le port, elle sera saisie dans la centrale comme Callback Address."],"117":["The firewall and router steps are general guidance, not part of PIMA's guides. PIMA does not support routers or port forwarding. If you cannot access the router, work <a href=\"#\" data-jump-local=\"fm-cloud\">through the cloud<\/a>.","Les étapes concernant le pare-feu et le routeur sont des conseils généraux et ne viennent pas des guides PIMA. PIMA n'assure pas de support pour les routeurs ni la redirection de ports. Sans accès au routeur, passez <a href=\"#\" data-jump-local=\"fm-cloud\">par le cloud<\/a>."],"118":["All fields","Tous les champs"],"119":["Screen","Écran"],"120":["Field","Champ"],"121":["Explanation","Explication"],"122":["General","General"],"123":["Up/Download code (קוד הטענה)","Up/Download code (קוד הטענה)"],"124":["The technician's Up/Download code (see Codes)","Le code Up/Download du technicien (voir Codes)"],"125":["General","General"],"126":["Technician Code (קוד טכנאי)","Technician Code (קוד טכנאי)"],"127":["Technician code for connecting. Needs the user's approval","Code technicien pour la connexion. Exige l'accord de l'utilisateur"],"128":["General","General"],"129":["Cloud Identifier (מזהה ענן)","Cloud Identifier (מזהה ענן)"],"130":["Identifies the software in the PIMA cloud. Created automatically","Identifie le logiciel dans le cloud PIMA. Créé automatiquement"],"131":["General","General"],"132":["PIMA Cloud Address (כתובת ענן)","PIMA Cloud Address (כתובת ענן)"],"133":["<code>application.pimalink.com<\/code>. Do not change it without PIMA support","<code>application.pimalink.com<\/code>. Ne pas modifier sans le support PIMA"],"134":["General","General"],"135":["Field Name 1–3 (כותרת שדה)","Field Name 1–3 (כותרת שדה)"],"136":["Names for free text fields in the account details","Noms des champs libres dans les coordonnées du client"],"137":["Local","Local"],"138":["Accounts File Path (נתיב לקובץ לקוחות)","Accounts File Path (נתיב לקובץ לקוחות)"],"139":["The accounts file (<code>ForceManager.accnt<\/code>). Change it only if the file is shared on a network","Le fichier des comptes (<code>ForceManager.accnt<\/code>). À modifier seulement si le fichier est partagé en réseau"],"140":["Local","Local"],"141":["Language (שפה)","Language (שפה)"],"142":["Interface language. Choose from the languages in the list","Langue de l'interface. À choisir parmi les langues de la liste"],"143":["Local","Local"],"144":["Local port / Modem Name / Port / Init","Local port / Modem Name / Port / Init"],"145":["COM and modem channels. Usually not needed","Voies COM et modem. En général inutiles"],"146":["Local","Local"],"147":["<b>Network Port<\/b> (פורט האזנה)","<b>Network Port<\/b> (פורט האזנה)"],"148":["The port on which the software listens for the panel (in the video: <b>10020<\/b>). It must be open in the router and firewall, and identical to the port set in the panel","Le port sur lequel le logiciel attend la centrale (dans la vidéo : <b>10020<\/b>). Il doit être ouvert dans le routeur et le pare-feu, et identique au port réglé dans la centrale"],"149":["Software settings","Réglages"],"150":["Software settings (Settings tab)","Réglages du logiciel (onglet Settings)"],"151":["Do these steps at the keypad, on site, before the first connection. Throughout the menu: <b>↵<\/b> enters a field and saves, the arrows move between lines, and <b>↶<\/b> goes back.","Faites ces étapes au clavier, sur place, avant la première connexion. Dans tout le menu : <b>↵<\/b> entre dans un champ et enregistre, les flèches changent de ligne, <b>↶<\/b> revient en arrière."],"152":["Stage A: connect the panel to the network","Étape A : relier la centrale au réseau"],"153":["Enter the technician menu with the technician code and go to <span class=\"path\">System Configuration → CMS &amp; Communications → Network Settings<\/span>.","Entrez dans le menu technicien avec le code technicien et allez à <span class=\"path\">System Configuration → CMS &amp; Communications → Network Settings<\/span>."],"154":["Select <b>Connected to Network<\/b>.","Cochez <b>Connected to Network<\/b>."],"155":["<b>Automatic address (the simple way):<\/b> select <b>DHCP<\/b>. The customer's router gives the panel an address.","<b>Adresse automatique (le plus simple) :<\/b> cochez <b>DHCP<\/b>. Le routeur du client attribue une adresse à la centrale."],"156":["<b>Fixed address:<\/b> clear DHCP and fill in Static IP, Netmask, DNS and Default Gateway as given by the customer's network administrator.","<b>Adresse fixe :<\/b> décochez DHCP et remplissez Static IP, Netmask, DNS et Default Gateway selon l'administrateur réseau du client."],"157":["<b>Exit the technician menu completely.<\/b> Address changes only take effect when you exit.","<b>Quittez complètement le menu technicien.<\/b> Les changements d'adresse ne prennent effet qu'à la sortie."],"158":["Check the internet: <span class=\"path\">Tests &amp; Diagnostics → Communication Tests → Internet test<\/span>. If it fails, check the cable and router before going on.","Vérifiez l'accès à Internet : <span class=\"path\">Tests &amp; Diagnostics → Communication Tests → Internet test<\/span>. En cas d'échec, contrôlez le câble et le routeur avant de continuer."],"159":["Stage B: where the panel connects to (network connection only)","Étape B : où la centrale se connecte (connexion réseau uniquement)"],"160":["Go back to <span class=\"path\">Network Settings → Callback Address, Port<\/span>.","Revenez à <span class=\"path\">Network Settings → Callback Address, Port<\/span>."],"161":["Type the external address of the office (IP or URL) and the listening port, and save.","Tapez l'adresse externe du bureau (IP ou URL) et le port d'écoute, puis enregistrez."],"162":["If the panel connects by cellular, set the same values in <span class=\"path\">Cellular Data Settings<\/span> too. Otherwise the customer has to type the address for every connection.","Si la centrale se connecte par le réseau cellulaire, réglez aussi ces valeurs dans <span class=\"path\">Cellular Data Settings<\/span>. Sinon, le client devra taper l'adresse à chaque connexion."],"163":["Stage C: allow remote connection","Étape C : autoriser la connexion à distance"],"164":["Go to <span class=\"path\">CMS &amp; Communications → General Settings<\/span>.","Allez à <span class=\"path\">CMS &amp; Communications → General Settings<\/span>."],"165":["Select <b>Remote Up/Download<\/b>. This allows connecting with the Up/Download code without the customer's approval.","Cochez <b>Remote Up/Download<\/b>. Cela permet de se connecter avec le code Up/Download sans l'accord du client."],"166":["<b>Important:<\/b> this only works after at least one write from the software. The first connection still needs the customer's approval.","<b>Important :<\/b> ce réglage ne fonctionne qu'après au moins une écriture depuis le logiciel. La première connexion exige encore l'accord du client."],"167":["Technician menu parameters","Paramètres du menu technicien"],"168":["Menu location","Emplacement"],"169":["What to set","Réglage"],"170":["CMS &amp; Communications → General Settings → <b>Remote Up/Download<\/b>","CMS &amp; Communications → General Settings → <b>Remote Up/Download<\/b>"],"171":["Selected = remote connection without user approval, after at least one download. Cleared = the user approves every time","Coché = connexion à distance sans accord de l'utilisateur, après au moins un téléchargement. Décoché = l'utilisateur donne son accord à chaque fois"],"172":["… → Network Settings","… → Network Settings"],"173":["Connected to Network, DHCP or fixed IP (Netmask, DNS, Gateway), Callback Address and port","Connected to Network, DHCP ou IP fixe (Netmask, DNS, Gateway), Callback Address et port"],"174":["… → Cellular Data Settings","… → Cellular Data Settings"],"175":["Cellular Modem = Installed. APN: a name of up to 16 characters, or <b>1<\/b> when the provider sets the name, or blank when no APN is used. User and password from the provider. Callback Address and port","Cellular Modem = Installed. APN : un nom de 16 caractères maximum, ou <b>1<\/b> si l'opérateur fixe le nom, ou vide sans APN. Utilisateur et mot de passe fournis par l'opérateur. Callback Address et port"],"176":["… → PIMA Cloud","… → PIMA Cloud"],"177":["Choose the path to the cloud (network or cellular). Address force.pimalink.com, port 13000 – do not change. Set the port of the unused path to 0. Never select more than one main path","Choisissez la voie vers le cloud (réseau ou cellulaire). Adresse force.pimalink.com, port 13000 – ne pas modifier. Réglez à 0 le port de la voie inutilisée. Ne cochez jamais plus d'une voie principale"],"178":["User menu (what the customer presses)","Menu utilisateur (ce que fait le client)"],"179":["Menu","Menu"],"180":["What it does","Effet"],"181":["Communication → Remote Service → <b>Allow Access Now<\/b> (אפשר גישה עכשיו)","Communication → Remote Service → <b>Allow Access Now<\/b> (אפשר גישה עכשיו)"],"182":["One-time approval for the technician to connect. Valid for up to 5 minutes","Autorisation unique pour le technicien. Valable 5 minutes maximum"],"183":["Communication → Remote Service → <b>Over Network<\/b> (ברשת) → IP/URL, Connect","Communication → Remote Service → <b>Over Network<\/b> (ברשת) → IP/URL, Connect"],"184":["Enter the computer's address as IP:Port (no space) and start the connection to FORCE Manager","Saisir l'adresse de l'ordinateur sous la forme IP:Port (sans espace) et lancer la connexion vers FORCE Manager"],"185":["Communication → Remote Service → <b>over cellular<\/b> (בערוץ סלולרי)","Communication → Remote Service → <b>par le réseau cellulaire<\/b> (בערוץ סלולרי)"],"186":["The same, through the cellular modem","La même chose, par le modem cellulaire"],"187":["Communication → PIMA Cloud → <b>Pair to PIMAlink<\/b> (צימוד לענן)","Communication → PIMA Cloud → <b>Pair to PIMAlink<\/b> (צימוד לענן)"],"188":["Shows a pairing code for the software and the app. Unpair disconnects them","Affiche un code d'appairage pour le logiciel et l'application. Unpair les dissocie"],"189":["System options → <b>technician permission<\/b> (אישור לטכנאי)","Options du système → <b>autorisation du technicien<\/b> (אישור לטכנאי)"],"190":["Lets the technician enter with 1234 or with a CMS Lock code","Permet au technicien d'entrer avec 1234 ou avec un code CMS Lock"],"191":["Shortcuts for a call with the customer: a long press on <b>6<\/b> opens Remote Service. A long press on <b>8<\/b>, then the master user code, shows the cloud pairing code.","Raccourcis utiles au téléphone avec le client : un appui long sur <b>6<\/b> ouvre Remote Service. Un appui long sur <b>8<\/b>, puis le code utilisateur principal, affiche le code d'appairage au cloud."],"192":["Prepare the panel","Préparer la centrale"],"193":["Preparing the panel (technician and user menus)","Préparer la centrale (menus technicien et utilisateur)"],"194":["Before you connect","Avant de se connecter"],"195":["The listening port is set in the software and open in the firewall and router (<a href=\"#\" data-jump-local=\"fm-settings\">how to do it<\/a>).","Le port d'écoute est réglé dans le logiciel et ouvert dans le pare-feu et le routeur (<a href=\"#\" data-jump-local=\"fm-settings\">comment faire<\/a>)."],"196":["The panel is online and has a Callback Address (<a href=\"#\" data-jump-local=\"fm-panel\">Preparing the panel<\/a>).","La centrale est connectée à Internet et sa Callback Address est réglée (<a href=\"#\" data-jump-local=\"fm-panel\">Préparer la centrale<\/a>)."],"197":["You have the Up/Download code or the technician code.","Vous avez le code Up/Download ou le code technicien."],"198":["The customer is at the keypad and on the phone: they must press Connect while the software is waiting.","Le client est devant le clavier et au téléphone : il doit appuyer sur Connect pendant que le logiciel attend."],"199":["Connecting, step by step","La connexion pas à pas"],"200":["<b>You:<\/b> in the Accounts tab, double-click the customer's account. New customer? <a href=\"#\" data-jump-local=\"fm-work\">Create an account<\/a>.","<b>Vous :<\/b> dans l'onglet Accounts, double-cliquez sur le compte du client. Nouveau client ? <a href=\"#\" data-jump-local=\"fm-work\">Créez un compte<\/a>."],"201":["<b>You:<\/b> click <b>Network<\/b> (רשת) in the toolbar. A window opens with the port and the code.","<b>Vous :<\/b> cliquez sur <b>Network<\/b> (רשת) dans la barre d'outils. Une fenêtre s'ouvre avec le port et le code."],"202":["<b>You:<\/b> check that the port is your listening port (for example 10020), and type the Up/Download or technician code.","<b>Vous :<\/b> vérifiez que le port est bien votre port d'écoute (par exemple 10020) et tapez le code Up/Download ou le code technicien."],"203":["<b>You:<\/b> click <b>Wait for call<\/b> (לחץ והמתן לחיבור). The window shows the listening port and the software waits for up to <b>120 seconds<\/b>.","<b>Vous :<\/b> cliquez sur <b>Wait for call<\/b> (לחץ והמתן לחיבור). La fenêtre affiche le port d'écoute et le logiciel attend <b>120 secondes<\/b> au maximum."],"204":["<b>The customer, during that time:<\/b> long press on <b>6<\/b> → <b>Over Network<\/b> → <b>Connect<\/b>.","<b>Le client, pendant ce temps :<\/b> appui long sur <b>6<\/b> → <b>Over Network<\/b> → <b>Connect<\/b>."],"205":["<b>If the panel has no Callback Address:<\/b> before pressing Connect, the customer types the address and port as <code>IP:Port<\/code>, with no space. Read it out slowly and ask them to repeat it.","<b>Si la centrale n'a pas de Callback Address :<\/b> avant d'appuyer sur Connect, le client tape l'adresse et le port sous la forme <code>IP:Port<\/code>, sans espace. Dictez lentement et faites-le répéter."],"206":["<b>Check that you are connected:<\/b> the top corner turns red and shows <b>Online<\/b>, and the customer's keypads show \"Technician On-site\".","<b>Vérifiez la connexion :<\/b> le coin supérieur passe au rouge et affiche <b>Online<\/b>, et les claviers du client affichent « Technician On-site »."],"207":["<b>Always read first:<\/b> read the settings from the panel before you change anything. See <a href=\"#\" data-jump-local=\"fm-work\">Accounts, reading and writing<\/a>.","<b>Commencez toujours par lire<\/b> les réglages de la centrale avant toute modification. Voir <a href=\"#\" data-jump-local=\"fm-work\">Comptes, lecture et écriture<\/a>."],"208":["<b>When finished:<\/b> save the account, click <b>Disconnect<\/b> (התנתק), and ask the customer to confirm that the message is gone from the keypad.","<b>À la fin :<\/b> enregistrez le compte, cliquez sur <b>Disconnect<\/b> (התנתק) et demandez au client de confirmer que le message a disparu du clavier."],"209":["<b>120 seconds passed with no connection?<\/b> Click Wait for call again and ask the customer to press Connect right away. If that does not help, go to the <a href=\"#\" data-jump-local=\"fm-faults\">fault table<\/a>.","<b>120 secondes sans connexion ?<\/b> Cliquez de nouveau sur Wait for call et demandez au client d'appuyer tout de suite sur Connect. Si cela ne suffit pas, consultez le <a href=\"#\" data-jump-local=\"fm-faults\">tableau des pannes<\/a>."],"210":["Network connection","Connexion réseau"],"211":["Connecting by network (the panel connects to the office)","Connexion par réseau (la centrale se connecte au bureau)"],"212":["The cloud needs no port forwarding. You pair the account with the customer's panel once, and then connect without pairing again.","Le cloud ne demande aucune redirection de port. On appaire une seule fois le compte avec la centrale du client, puis on se connecte sans nouvel appairage."],"213":["Pairing (once per customer)","Appairage (une fois par client)"],"214":["<b>Check that the panel reaches the cloud:<\/b> at the keypad, <span class=\"path\">Tests &amp; Diagnostics → Communication Tests → PIMA cloud<\/span>.","<b>Vérifiez que la centrale atteint le cloud :<\/b> au clavier, <span class=\"path\">Tests &amp; Diagnostics → Communication Tests → PIMA cloud<\/span>."],"215":["<b>You:<\/b> open the customer's account (or create one) and click <b>Pair<\/b> (צמד). A window opens and waits for a code.","<b>Vous :<\/b> ouvrez le compte du client (ou créez-le) et cliquez sur <b>Pair<\/b> (צמד). Une fenêtre s'ouvre et attend un code."],"216":["<b>The customer:<\/b> long press on <b>8<\/b> at the keypad, then the master user code. The menu also works: Communication → PIMA Cloud → Pair to PIMAlink.","<b>Le client :<\/b> appui long sur <b>8<\/b> au clavier, puis code utilisateur principal. On peut aussi passer par le menu : Communication → PIMA Cloud → Pair to PIMAlink."],"217":["<b>The customer<\/b> reads out the code on the screen. It is valid for a few minutes only.","<b>Le client<\/b> lit le code affiché à l'écran. Il n'est valable que quelques minutes."],"218":["<b>You:<\/b> type the code in the window and click <b>OK<\/b> (אשר).","<b>Vous :<\/b> tapez le code dans la fenêtre et cliquez sur <b>OK<\/b> (אשר)."],"219":["<b>Check that pairing worked:<\/b> the Pair button changes to <b>Unpair<\/b> (בטל צימוד). If it does not, ask for a new code and try again.","<b>Vérifiez l'appairage :<\/b> le bouton Pair devient <b>Unpair<\/b> (בטל צימוד). Sinon, demandez un nouveau code et recommencez."],"220":["Connecting (every time)","Connexion (à chaque fois)"],"221":["Click <b>Cloud<\/b> (ענן). The window shows the cloud address <code>application.pimalink.com<\/code>. Do not change it.","Cliquez sur <b>Cloud<\/b> (ענן). La fenêtre affiche l'adresse du cloud <code>application.pimalink.com<\/code>. Ne la modifiez pas."],"222":["Type the Up/Download or technician code. <b>Do not click Connect yet<\/b> if you need the customer's approval (next step).","Tapez le code Up/Download ou le code technicien. <b>Ne cliquez pas encore sur Connect<\/b> si l'accord du client est nécessaire (étape suivante)."],"223":["<b>When is approval needed?<\/b> When you connect with the technician code, when Remote Up/Download is not selected, or on the first connection. The customer makes a long press on <b>6<\/b> → <b>Allow Access Now<\/b>. The approval lasts up to 5 minutes.","<b>Quand faut-il l'accord du client ?<\/b> Avec le code technicien, si Remote Up/Download n'est pas coché, ou à la première connexion. Le client fait un appui long sur <b>6<\/b> → <b>Allow Access Now<\/b>. L'autorisation dure 5 minutes au maximum."],"224":["Click <b>Connect<\/b> (התחבר) and watch the Status line.","Cliquez sur <b>Connect<\/b> (התחבר) et surveillez la ligne Status."],"225":["Once connected, the top corner shows <b>Online<\/b> and the keypads show \"Technician On-site\".","Une fois la connexion établie, le coin supérieur affiche <b>Online<\/b> et les claviers affichent « Technician On-site »."],"226":["When finished, save the account and click <b>Disconnect<\/b>. The pairing stays for next time.","À la fin, enregistrez le compte et cliquez sur <b>Disconnect<\/b>. L'appairage est conservé pour la prochaine fois."],"227":["Cloud connection","Connexion cloud"],"228":["Connecting through the PIMA cloud","Connexion par le cloud PIMA"],"229":["<b>Before any change, read the settings from the panel<\/b> (Read → all parameters). Writing \"all parameters\" overwrites what is in the panel, including the master user code and the technician code. For a small change, write only selected parameters.","<b>Avant toute modification, lisez les réglages de la centrale<\/b> (Read → tous les paramètres). L'écriture de « tous les paramètres » écrase le contenu de la centrale, y compris le code utilisateur principal et le code technicien. Pour une petite modification, n'écrivez que les paramètres sélectionnés."],"230":["Creating an account for a new customer","Créer un compte pour un nouveau client"],"231":["In the <b>Accounts<\/b> tab click <b>New<\/b> (חדש). A list of system types opens.","Dans l'onglet <b>Accounts<\/b>, cliquez sur <b>New<\/b> (חדש). La liste des types de système s'ouvre."],"232":["<b>Check the model on the panel board<\/b> and choose it from the list: Force 144, Force 32, Force LITE, Force 16, Vision, or Teken 1337 (Israeli-standard system).","<b>Vérifiez le modèle sur la carte de la centrale<\/b> et choisissez-le dans la liste : Force 144, Force 32, Force LITE, Force 16, Vision ou Teken 1337 (système à la norme israélienne)."],"233":["Most models have an <b>Israel<\/b> version and an STD version. For installations in Israel choose <b>Israel<\/b>, then click <b>OK<\/b>.","La plupart des modèles existent en version <b>Israel<\/b> et en version STD. Pour une installation en Israël, choisissez <b>Israel<\/b>, puis cliquez sur <b>OK<\/b>."],"234":["In <b>Account Details<\/b> fill in the name, address, phone numbers and installation date.","Dans <b>Account Details<\/b>, remplissez le nom, l'adresse, les téléphones et la date d'installation."],"235":["Click <b>Save<\/b> (שמור). The account now appears in the accounts list.","Cliquez sur <b>Save<\/b> (שמור). Le compte figure désormais dans la liste."],"236":["Changing settings on an existing panel","Modifier les réglages d'une centrale existante"],"237":["Connect to the panel by <a href=\"#\" data-jump-local=\"fm-net\">network<\/a> or <a href=\"#\" data-jump-local=\"fm-cloud\">cloud<\/a>, and check that the status is Online.","Connectez-vous à la centrale par le <a href=\"#\" data-jump-local=\"fm-net\">réseau<\/a> ou par le <a href=\"#\" data-jump-local=\"fm-cloud\">cloud<\/a> et vérifiez que l'état est Online."],"238":["Check in the title bar that the model and version match the account type you opened.","Vérifiez dans la barre de titre que le modèle et la version correspondent au type de compte ouvert."],"239":["Click <b>Read → all parameters<\/b> (קריאה ← כל הפרמטרים) and wait until it finishes.","Cliquez sur <b>Read → tous les paramètres<\/b> (קריאה ← כל הפרמטרים) et attendez la fin."],"240":["<b>Keep a copy of the current state:<\/b> click <b>Save<\/b>, and <b>Export<\/b> (יצא) if needed. That way you can go back.","<b>Gardez une copie de l'état actuel :<\/b> cliquez sur <b>Save<\/b>, et au besoin sur <b>Export<\/b> (יצא). Vous pourrez ainsi revenir en arrière."],"241":["Use the side tabs to reach the screen you need (users, zones, outputs and so on) and change the values. Some fields offer a list to choose from.","Avec les onglets latéraux, allez à l'écran voulu (utilisateurs, zones, sorties, etc.) et modifiez les valeurs. Certains champs proposent une liste."],"242":["<b>Small change:<\/b> hold <b>Ctrl<\/b> and click every field you changed, even across several screens. Then click <b>Write → Selected Parameters<\/b> (כתיבה ← פרמטרים נבחרים).","<b>Petite modification :<\/b> maintenez <b>Ctrl<\/b> et cliquez sur chaque champ modifié, même sur plusieurs écrans. Puis <b>Write → Selected Parameters<\/b> (כתיבה ← פרמטרים נבחרים)."],"243":["<b>Full programming<\/b> (new panel): <b>Write → all parameters<\/b> (כתיבה ← כל הפרמטרים). Only do this after a full read in the same session.","<b>Programmation complète<\/b> (centrale neuve) : <b>Write → tous les paramètres<\/b> (כתיבה ← כל הפרמטרים). Uniquement après une lecture complète pendant la même connexion."],"244":["<b>Check that the change was accepted:<\/b> read the changed parameters again and compare. If possible, ask the customer to test it, for example by arming or opening a zone.","<b>Vérifiez que la modification est prise en compte :<\/b> relisez les paramètres modifiés et comparez. Si possible, demandez au client de faire un essai, par exemple une mise en service ou l'ouverture d'une zone."],"245":["Click <b>Save<\/b>, then <b>Disconnect<\/b>.","Cliquez sur <b>Save<\/b>, puis sur <b>Disconnect<\/b>."],"246":["What each option does","Effet de chaque option"],"247":["Action","Action"],"248":["What it does","Effet"],"249":["Read → all options (כל האפשרויות)","Read → toutes les options (כל האפשרויות)"],"250":["Reads everything: parameters, status and log","Lit tout : paramètres, état et journal"],"251":["Read → all parameters (כל הפרמטרים)","Read → tous les paramètres (כל הפרמטרים)"],"252":["All settings from the panel","Tous les réglages de la centrale"],"253":["Read → system status (מצב מערכת)","Read → état du système (מצב מערכת)"],"254":["The current status of the panel","L'état actuel de la centrale"],"255":["Read → event log (יומן ארועים)","Read → journal des événements (יומן ארועים)"],"256":["Up to the last 250 events","Jusqu'aux 250 derniers événements"],"257":["Read / Write → Selected Parameters (פרמטרים נבחרים)","Read / Write → Selected Parameters (פרמטרים נבחרים)"],"258":["Only the parameters marked with Ctrl","Seulement les paramètres marqués avec Ctrl"],"259":["Write → all parameters (כל הפרמטרים)","Write → tous les paramètres (כל הפרמטרים)"],"260":["Writes all settings to the panel","Écrit tous les réglages dans la centrale"],"261":["The first write to a panel, of any kind, also sends it the Up/Download code.","La première écriture dans une centrale, quelle qu'elle soit, lui envoie aussi le code Up/Download."],"262":["Export, import and templates","Export, import et modèles"],"263":["<b>Export:<\/b> select an account, click <b>Export<\/b> (יצא) and set a password for the file. It is saved in Excel format. The file cannot be used without the password, so write it down.","<b>Export :<\/b> sélectionnez un compte, cliquez sur <b>Export<\/b> (יצא) et définissez un mot de passe pour le fichier. Il est enregistré au format Excel. Sans ce mot de passe, le fichier est inutilisable : notez-le."],"264":["<b>Email:<\/b> click <b>Email<\/b> (שלח). Your mail program opens with the protected file attached. Send the password separately.","<b>E-mail :<\/b> cliquez sur <b>Email<\/b> (שלח). Votre messagerie s'ouvre avec le fichier protégé en pièce jointe. Envoyez le mot de passe séparément."],"265":["<b>Template:<\/b> prepare one account per type of installation and export it. For a new customer click <b>Import<\/b> (יבא), choose the template and update the customer details.","<b>Modèle :<\/b> préparez un compte par type d'installation et exportez-le. Pour un nouveau client, cliquez sur <b>Import<\/b> (יבא), choisissez le modèle et mettez à jour les coordonnées."],"266":["<b>Accounts file locked?<\/b> This happens when the file is shared on a network and the software was closed without saving. In <b>Tools<\/b>, click <b>Unlock accounts<\/b> (שחרר נעילה לקוחות). Anything not saved is lost.","<b>Fichier des comptes verrouillé ?<\/b> Cela arrive quand le fichier est partagé en réseau et que le logiciel a été fermé sans enregistrer. Dans <b>Tools<\/b>, cliquez sur <b>Unlock accounts<\/b> (שחרר נעילה לקוחות). Ce qui n'a pas été enregistré est perdu."],"267":["Read and write","Lire et écrire"],"268":["Accounts, reading and writing","Comptes, lecture et écriture"],"269":["For a new panel already connected to a network or cellular. Steps 1–4 are done at the keypad on site. Each step links to the full explanation.","Pour une centrale neuve déjà reliée au réseau ou au cellulaire. Les étapes 1 à 4 se font au clavier, sur place. Chaque étape renvoie à l'explication complète."],"270":["done","terminées"],"271":["Reset","Réinitialiser"],"272":["First entry with 5555: set a new master user code and a new technician code","Première entrée avec 5555 : nouveau code utilisateur principal et nouveau code technicien"],"273":["Full steps","Étapes détaillées"],"274":["Network Settings: connected to network, DHCP or fixed IP. Exit the technician menu to apply","Network Settings : relié au réseau, DHCP ou IP fixe. Quitter le menu technicien pour appliquer"],"275":["Full steps","Étapes détaillées"],"276":["Callback Address and port of the office computer (network and cellular)","Callback Address et port de l'ordinateur du bureau (réseau et cellulaire)"],"277":["Full steps","Étapes détaillées"],"278":["Remote Up/Download selected (General Settings)","Remote Up/Download coché (General Settings)"],"279":["Full steps","Étapes détaillées"],"280":["In the software (Settings): unique Up/Download code, listening port open in router and firewall, Apply","Dans le logiciel (Settings) : code Up/Download unique, port d'écoute ouvert dans le routeur et le pare-feu, Apply"],"281":["Full steps","Étapes détaillées"],"282":["Accounts → New → system type (Israel version) → Account Details → Save","Accounts → New → type de système (version Israel) → Account Details → Save"],"283":["Full steps","Étapes détaillées"],"284":["Pair: pairing code from the keypad (long press on 8) – for later cloud connections","Pair : code d'appairage au clavier (appui long sur 8) – pour les futures connexions cloud"],"285":["Full steps","Étapes détaillées"],"286":["Connect (network or cloud); the top corner shows Online","Connexion (réseau ou cloud) ; le coin supérieur affiche Online"],"287":["Full steps","Étapes détaillées"],"288":["Read → all parameters","Read → tous les paramètres"],"289":["Full steps","Étapes détaillées"],"290":["Program users, zones, outputs, timers, communications, monitoring stations and contacts","Programmer : utilisateurs, zones, sorties, temporisations, communications, télésurveillance et contacts"],"291":["Full steps","Étapes détaillées"],"292":["Write (the first write also sends the Up/Download code), then Save and Disconnect","Write (la première écriture envoie aussi le code Up/Download), puis Save et Disconnect"],"293":["Full steps","Étapes détaillées"],"294":["At the keypad: Tests &amp; Diagnostics → Communication Tests – monitoring station, PIMA cloud, internet and cellular signal","Au clavier : Tests &amp; Diagnostics → Communication Tests – télésurveillance, cloud PIMA, Internet et signal cellulaire"],"295":["Full steps","Étapes détaillées"],"296":["First-time setup","Mise en service"],"297":["First-time setup checklist","Liste de contrôle de la première mise en service"],"298":["Remote fault diagnosis, step by step","Diagnostic à distance pas à pas"],"299":["Connect to the panel and click <b>Read → system status<\/b> (מצב מערכת). See which faults are active now.","Connectez-vous à la centrale et cliquez sur <b>Read → état du système<\/b> (מצב מערכת). Relevez les défauts actifs."],"300":["Click <b>Read → event log<\/b> (יומן ארועים). Find when the fault started and what happened before it, for example a power failure before a low battery.","Cliquez sur <b>Read → journal des événements<\/b> (יומן ארועים). Cherchez quand le défaut a commencé et ce qui l'a précédé, par exemple une coupure secteur avant une batterie faible."],"301":["If the fault is in communications or power, ask someone on site to run the matching test from the table below.","Si le défaut concerne la communication ou l'alimentation, demandez à une personne sur place de lancer le test correspondant du tableau ci-dessous."],"302":["Fix the problem, read the system status again and make sure the fault is gone.","Corrigez, relisez l'état du système et vérifiez que le défaut a disparu."],"303":["Need to know what was done in the software and when? The <b>Tools<\/b> tab has a log of all actions.","Pour savoir ce qui a été fait dans le logiciel et quand, l'onglet <b>Tools<\/b> contient un journal de toutes les actions."],"304":["Keypad tests (Tests &amp; Diagnostics)","Tests au clavier (Tests &amp; Diagnostics)"],"305":["Test","Test"],"306":["What it tells you","Ce qu'il indique"],"307":["Communication Tests → CMS 1–3","Communication Tests → CMS 1–3"],"308":["Sends a test report to the monitoring station and shows the communication on screen","Envoie un rapport de test à la télésurveillance et affiche la communication à l'écran"],"309":["Communication Tests → PIMA cloud","Communication Tests → PIMA cloud"],"310":["Tests the cloud address","Teste l'adresse du cloud"],"311":["Communication Tests → Cellular signal","Communication Tests → Cellular signal"],"312":["Signal strength in percent. <b>Below 50<\/b> – move the system or the antenna","Niveau du signal en pourcentage. <b>En dessous de 50<\/b> – déplacer le système ou l'antenne"],"313":["Communication Tests → Internet test","Communication Tests → Internet test"],"314":["Tests the internet connection. Failure = no monitoring station and no cloud. Check the router","Teste la connexion Internet. Échec = ni télésurveillance ni cloud. Vérifier le routeur"],"315":["Shows live communication traffic on the chosen channel while you trigger events","Affiche en direct le trafic de la voie choisie pendant que vous déclenchez des événements"],"316":["Voltage and current of expanders, keypads and battery, and the panel's consumption","Tension et courant des extensions, des claviers et de la batterie, et consommation de la centrale"],"317":["Firmware upgrade","Mise à jour du firmware"],"318":["<b>Before upgrading:<\/b> read all parameters and save the account. Make sure the panel has mains power and a charged battery, and do not cut power or communication during the upgrade. For upgrades over cellular, the programming guide says to consult PIMA support.","<b>Avant la mise à jour :<\/b> lisez tous les paramètres et enregistrez le compte. Vérifiez que la centrale a le secteur et une batterie chargée, et ne coupez ni l'alimentation ni la communication pendant l'opération. Pour une mise à jour par le réseau cellulaire, le guide de programmation demande de consulter le support PIMA."],"319":["<b>From the software:<\/b> connect to the panel and click <b>Firmware upgrade<\/b> (שדרוג Firmware). The PIMA guides we have do not describe these screens, so if anything is unclear, stop and contact PIMA support.","<b>Depuis le logiciel :<\/b> connectez-vous à la centrale et cliquez sur <b>Firmware upgrade<\/b> (שדרוג Firmware). Les guides PIMA dont nous disposons ne décrivent pas ces écrans : en cas de doute, arrêtez-vous et contactez le support PIMA."],"320":["<b>From the keypad:<\/b> User menu → Remote Service → Upgrade/Update, then choose firmware, language or logo, by network or cellular.","<b>Depuis le clavier :<\/b> menu utilisateur → Remote Service → Upgrade/Update, puis firmware, langue ou logo, par le réseau ou le cellulaire."],"321":["<b>Older version without this option:<\/b> Remote Service → Over Network or cellular, type <code>1ADGJ:10020<\/code> and press Connect.","<b>Ancienne version sans cette option :<\/b> Remote Service → Over Network ou cellulaire, tapez <code>1ADGJ:10020<\/code> et appuyez sur Connect."],"322":["<b>After upgrading:<\/b> connect again, check the version in the title bar and make sure the settings were kept.","<b>Après la mise à jour :<\/b> reconnectez-vous, vérifiez la version dans la barre de titre et assurez-vous que les réglages ont été conservés."],"323":["Diagnostics","Diagnostic"],"324":["Diagnostics, log and firmware upgrade","Diagnostic, journal et mise à jour du firmware"],"325":["Panel does not connect by network? Check in this order","La centrale ne se connecte pas par le réseau ? Vérifiez dans cet ordre"],"326":["<b>Internet on site:<\/b> does the keypad Internet test pass? If not, the problem is in the customer's network.","<b>Internet sur le site :<\/b> le test Internet au clavier réussit-il ? Sinon, le problème vient du réseau du client."],"327":["<b>Address and port:<\/b> is the panel's Callback Address the <b>external<\/b> address of the office? Is the port the same as the listening port in the software?","<b>Adresse et port :<\/b> la Callback Address de la centrale est-elle l'adresse <b>externe<\/b> du bureau ? Le port est-il identique au port d'écoute du logiciel ?"],"328":["<b>Timing:<\/b> did the customer press Connect within the 120-second wait?","<b>Délai :<\/b> le client a-t-il appuyé sur Connect pendant les 120 secondes d'attente ?"],"329":["<b>Firewall:<\/b> is there an inbound rule for the port on the computer?","<b>Pare-feu :<\/b> une règle de trafic entrant existe-t-elle pour ce port sur l'ordinateur ?"],"330":["<b>Office router:<\/b> is the port forwarded to the computer's current internal address?","<b>Routeur du bureau :<\/b> le port est-il redirigé vers l'adresse interne actuelle de l'ordinateur ?"],"331":["Still not working? Connect <a href=\"#\" data-jump-local=\"fm-cloud\">through the cloud<\/a>, which needs no ports.","Toujours rien ? Connectez-vous <a href=\"#\" data-jump-local=\"fm-cloud\">par le cloud<\/a>, qui ne demande aucun port."],"332":["Fault table","Tableau des pannes"],"333":["Fault","Panne"],"334":["What to check and do","Vérifications et solution"],"335":["\"Wait for call\" ends with no connection","« Wait for call » se termine sans connexion"],"336":["Did the customer press Connect within 120 seconds? Is the Callback Address, or the IP:Port typed in, the correct external address (or URL)? Is the port the same as the software's listening port?","Le client a-t-il appuyé sur Connect dans les 120 secondes ? La Callback Address, ou l'IP:Port saisi, est-elle la bonne adresse externe (ou URL) ? Le port est-il identique au port d'écoute du logiciel ?"],"337":["The panel does not reach the office computer","La centrale n'atteint pas l'ordinateur du bureau"],"338":["Port forwarding from the office router to the computer; listening port open in the Windows firewall; the panel has internet (Internet test at the keypad)","Redirection du port du routeur vers l'ordinateur ; port d'écoute ouvert dans le pare-feu Windows ; centrale connectée à Internet (Internet test au clavier)"],"339":["Connection refused / approval needed every time","Connexion refusée / accord demandé à chaque fois"],"340":["Remote Up/Download is not selected, or you are using the technician code instead of the Up/Download code. The customer presses Allow Access Now – valid for 5 minutes","Remote Up/Download n'est pas coché, ou vous utilisez le code technicien au lieu du code Up/Download. Le client appuie sur Allow Access Now – valable 5 minutes"],"341":["Remote Up/Download is selected but approval is still needed","Remote Up/Download est coché mais l'accord reste demandé"],"342":["The setting works only after at least one download. The first connection needs approval","Le réglage n'agit qu'après au moins un téléchargement. La première connexion exige l'accord"],"343":["The Up/Download code is not accepted","Le code Up/Download est refusé"],"344":["The code is set only in the software and sent with the first write. Make sure a write was done, the code is unique, does not start with the same 4 digits as another code, and is not 1234 or 5555","Le code se définit uniquement dans le logiciel et part avec la première écriture. Vérifiez qu'une écriture a eu lieu, que le code est unique, qu'il ne commence pas par les 4 mêmes chiffres qu'un autre et que ce n'est ni 1234 ni 5555"],"345":["I have no technician code","Je n'ai pas de code technicien"],"346":["With 1234 and the customer's technician permission you can only set up a new monitoring station (if one is free). Get the code from the previous technician or the customer","Avec 1234 et l'autorisation du client, on peut seulement configurer un nouveau centre de télésurveillance (s'il en reste un de libre). Demandez le code au technicien précédent ou au client"],"347":["Cloud pairing fails","L'appairage au cloud échoue"],"348":["The pairing code expires after a few minutes – ask for a new one; the panel reaches the cloud (Communication Tests → PIMA cloud); the cloud addresses were not changed: application.pimalink.com in the software, force.pimalink.com in the panel","Le code d'appairage expire après quelques minutes – demandez-en un nouveau ; la centrale atteint le cloud (Communication Tests → PIMA cloud) ; les adresses du cloud n'ont pas été modifiées : application.pimalink.com dans le logiciel, force.pimalink.com dans la centrale"],"349":["The Cloud button is not available","Le bouton Cloud n'est pas disponible"],"350":["The account is not paired yet. Pair first","Le compte n'est pas encore appairé. Faites d'abord Pair"],"351":["DHCP / IP change has no effect","Le changement DHCP / IP n'a pas d'effet"],"352":["The setting applies only after exiting the technician menu","Le réglage ne s'applique qu'après la sortie du menu technicien"],"353":["No link over cellular","Pas de liaison cellulaire"],"354":["Cellular Modem = Installed; correct APN; signal above 50%; Callback Address also set in the cellular settings","Cellular Modem = Installed ; APN correct ; signal supérieur à 50 % ; Callback Address réglée aussi dans les réglages cellulaires"],"355":["The customer's codes changed after a write","Les codes du client ont changé après une écriture"],"356":["All parameters were written without reading first. Always read before writing, or write selected parameters only","Tous les paramètres ont été écrits sans lecture préalable. Lisez toujours avant d'écrire, ou n'écrivez que les paramètres sélectionnés"],"357":["Wrong system type chosen for the account","Mauvais type de système choisi pour le compte"],"358":["Check the model in the title bar after connecting and create a new account of the right type (Israel / STD)","Vérifiez le modèle dans la barre de titre après la connexion et créez un nouveau compte du bon type (Israel / STD)"],"359":["The accounts file is locked","Le fichier des comptes est verrouillé"],"360":["Tools → Unlock accounts (שחרר נעילה לקוחות). Anything not saved is lost","Tools → Unlock accounts (שחרר נעילה לקוחות). Ce qui n'a pas été enregistré est perdu"],"361":["Firmware upgrade does not appear in the keypad menu","La mise à jour du firmware n'apparaît pas au clavier"],"362":["Older version: Remote Service → Over Network / cellular → <code>1ADGJ:10020<\/code> → Connect","Ancienne version : Remote Service → Over Network / cellulaire → <code>1ADGJ:10020<\/code> → Connect"],"363":["Before contacting PIMA support about a network issue, have a working network, the IP and port already set, and all network details (Gateway, Netmask, ports). PIMA support: <b dir=\"ltr\">support@pima-alarms.com<\/b> · <b dir=\"ltr\">+972-3-650-6414<\/b>","Avant de contacter le support PIMA pour un problème réseau, il faut un réseau qui fonctionne, l'IP et le port déjà réglés, et toutes les données réseau (Gateway, Netmask, ports). Support PIMA : <b dir=\"ltr\">support@pima-alarms.com<\/b> · <b dir=\"ltr\">+972-3-650-6414<\/b>"],"364":["Faults","Pannes"],"365":["Common connection and programming faults","Pannes courantes de connexion et de programmation"],"366":["Search faults, codes and settings — e.g. port, pairing, Up/Download code…","Rechercher pannes, codes et réglages — ex. : port, appairage, code Up/Download…"],"367":["Technician guides / Configuration software","Guides technicien / Logiciels de configuration"],"368":["PIMA FORCE Manager — Technician guide","PIMA FORCE Manager — Guide du technicien"],"369":["Upload/Download software for FORCE and VISION","Logiciel Upload/Download pour FORCE et VISION"],"370":["Connects by network or PIMA cloud","Connexion par réseau ou par le cloud PIMA"],"371":["LasCom Technology Solutions technician guide · Based on the <a href=\"https://www.pima-alarms.com/wp-content/uploads/Force-Manager-Quick-Guide-XX-en-A2-Jun-2019.pdf\">Force Manager Quick Guide<\/a> (A2, 06/2019), the <a href=\"https://www.pima-alarms.com/wp-content/uploads/Technician-Programming-Force-Vision-en.pdf\">FORCE &amp; VISION Programming Guide<\/a> (D4, 03/2024), the <a href=\"https://www.pima-alarms.com/wp-content/uploads/Force-User-IL-he-C2-Sep-2019.pdf\">Hebrew FORCE user guide<\/a> (C2, 09/2019) and <a href=\"https://youtu.be/VFTMJNpzti4\" target=\"_blank\" rel=\"noopener\">PIMA’s training video<\/a> (09/2020)","Guide du technicien LasCom Technology Solutions · D'après le <a href=\"https://www.pima-alarms.com/wp-content/uploads/Force-Manager-Quick-Guide-XX-en-A2-Jun-2019.pdf\">Force Manager Quick Guide<\/a> (A2, 06/2019), le <a href=\"https://www.pima-alarms.com/wp-content/uploads/Technician-Programming-Force-Vision-en.pdf\">FORCE &amp; VISION Programming Guide<\/a> (D4, 03/2024), le <a href=\"https://www.pima-alarms.com/wp-content/uploads/Force-User-IL-he-C2-Sep-2019.pdf\">guide utilisateur FORCE en hébreu<\/a> (C2, 09/2019) et <a href=\"https://youtu.be/VFTMJNpzti4\" target=\"_blank\" rel=\"noopener\">la vidéo de formation PIMA<\/a> (09/2020)"],"372":["For anything not covered here: PIMA support","Pour tout sujet non traité ici : support PIMA"]}};
+  var LANG = "he";
+  function LI(){ return LANG==="en" ? 1 : LANG==="fr" ? 2 : 0; }
+  function T(k){ return UI[k][LI()]; }
+  function hasLang(id){ return LANG==="he" || !!I18N[id]; }
+  function pdesc(p){ return LANG!=="he" && PROD[p.id] ? PROD[p.id][LI()-1] : p.desc; }
+  function pbrand(p){ return LANG!=="he" && p.id==="tf501" ? (LANG==="en"?"Access control":"Contrôle d'accès") : p.brand; }
 
   // ---- data driving the home grid; add future guides here ----
   var PRODUCTS = [
@@ -4937,10 +4931,10 @@
 
   function cardHTML(p){
     return (
-      '<article class="card" tabindex="0" role="button" data-id="'+p.id+'" data-search="'+(p.name+" "+p.brand+" "+p.desc+" "+(p.kw||"")).toLowerCase()+'">'+
+      '<article class="card" tabindex="0" role="button" data-id="'+p.id+'" data-search="'+(p.name+" "+p.brand+" "+p.desc+" "+pdesc(p)+" "+(p.kw||"")).toLowerCase()+'">'+
         '<span class="cicon"><svg><use href="#'+p.icon+'"/></svg></span>'+
-        '<div><div class="brand">'+p.brand+'</div><h3>'+p.name+'</h3><div class="desc">'+p.desc+'</div></div>'+
-        '<div class="foot"><span class="status-pill">מדריך זמין</span><span class="go">פתיחה<svg><use href="#i-back"/></svg></span></div>'+
+        '<div><div class="brand">'+pbrand(p)+'</div><h3>'+p.name+'</h3><div class="desc">'+pdesc(p)+'</div></div>'+
+        '<div class="foot"><span class="status-pill'+(hasLang(p.id)?'':' he')+'">'+T(hasLang(p.id)?"ready":"heonly")+'</span><span class="go">'+T("open")+'<svg><use href="#i-back"/></svg></span></div>'+
       '</article>'
     );
   }
@@ -4949,8 +4943,8 @@
     return (
       '<article class="card placeholder">'+
         '<span class="cicon"><svg><use href="#i-wrench"/></svg></span>'+
-        '<div><h3 style="font-size:15px;color:var(--text-dim)">מדריכים נוספים</h3><div class="desc">מצלמות, תקשורת ועוד — בהמשך</div></div>'+
-        '<div class="foot"><span class="status-pill">בקרוב</span></div>'+
+        '<div><h3 style="font-size:15px;color:var(--text-dim)">'+T("moreT")+'</h3><div class="desc">'+T("moreD")+'</div></div>'+
+        '<div class="foot"><span class="status-pill">'+T("soon")+'</span></div>'+
       '</article>'
     );
   }
@@ -4960,7 +4954,7 @@
     var html = "";
     var shown = 0;
     PRODUCTS.forEach(function(p){
-      if(!q || (p.name+" "+p.brand+" "+p.desc+" "+(p.kw||"")).toLowerCase().indexOf(q)>-1){
+      if(!q || (p.name+" "+p.brand+" "+p.desc+" "+pdesc(p)+" "+(p.kw||"")).toLowerCase().indexOf(q)>-1){
         html += cardHTML(p);
         shown++;
       }
@@ -5179,7 +5173,7 @@
         var section = table.closest("details.section");
         if(section && q && anyHit) section.open = true;
       });
-      gsCount.textContent = q ? (matches + " תוצאות") : "";
+      gsCount.textContent = q ? (matches + " " + T("results")) : "";
     });
   }
   initGuideSearch("guideSearch", "guideSearchCount", ["faultsTable","statusTable","statusTable2"]);
@@ -5193,21 +5187,65 @@
   initGuideSearch("evoSearch", "evoSearchCount", ["evoPartsTable","evoModTable","evoWireTable","evoLedTable","evoBusTable","evoRunTable","evoModToolTable","evoZoneWireTable","evoResTable","evoZoneDefTable","evoZoneOptTable","evoInstKeysTable","evoKeysTable","evoCodeTable","evoUserOptTable","evoResetTable","evoSoftResetTable","evoSecTable","evoPartTable","evoKpdTable","evoIpTable","evoReportTable","evoTrblTable","evoFaultTable"]);
   initGuideSearch("gvSearch", "gvSearchCount", ["gvPartsTable","gvTermTable","gvPowerTable","gvWgTable","gvIoTable","gvLockTable","gvWebTable","gvModeTable","gvParamTable","gvAsmTable","gvFaultTable","gvDocTable"]);
 
-  // ---- in-guide links to a section: <a data-jump-local="section-id"> ----
-  document.querySelectorAll("[data-jump-local]").forEach(function(a){
-    a.addEventListener("click", function(e){
-      e.preventDefault();
-      var t = document.getElementById(a.getAttribute("data-jump-local"));
-      if(!t) return;
-      t.open = true;
-      t.scrollIntoView({behavior:"smooth", block:"start"});
-    });
+  // ---- links to a section / another guide (delegated: text is replaced when the language changes) ----
+  document.addEventListener("click", function(e){
+    var a = e.target.closest ? e.target.closest("[data-jump-local],[data-open]") : null;
+    if(!a) return;
+    e.preventDefault();
+    if(a.hasAttribute("data-open")){ openGuide(a.getAttribute("data-open")); return; }
+    var t = document.getElementById(a.getAttribute("data-jump-local"));
+    if(!t) return;
+    t.open = true;
+    t.scrollIntoView({behavior:"smooth", block:"start"});
   });
 
-  // ---- cross-links between guides: <a data-open="guide-id"> ----
-  document.querySelectorAll("[data-open]").forEach(function(a){
-    a.addEventListener("click", function(e){ e.preventDefault(); openGuide(a.getAttribute("data-open")); });
+  // ---- language switch ----
+  var UNITS = [];
+  document.querySelectorAll("[data-t],[data-ui],[data-tp],[data-uip]").forEach(function(el){
+    var g = el.closest(".guide"), k, tr, attr = el.hasAttribute("data-tp") || el.hasAttribute("data-uip");
+    if(el.hasAttribute("data-t") || el.hasAttribute("data-tp")){
+      k = el.getAttribute(attr ? "data-tp" : "data-t"); tr = I18N[g.id.replace("guide-","")][k];
+    } else { k = el.getAttribute(attr ? "data-uip" : "data-ui"); tr = UI[k].slice(1); }
+    UNITS.push({el:el, attr:attr, v:[attr ? el.placeholder : el.innerHTML, tr[0], tr[1]]});
   });
+  function setLang(l, keep){
+    if(["he","en","fr"].indexOf(l) < 0) l = "he";
+    var anchor = null, top = 0;
+    if(keep){
+      for(var i=0;i<UNITS.length;i++){
+        var r = UNITS[i].el.getBoundingClientRect();
+        if(r.height && r.top > 130 && !UNITS[i].el.closest(".topbar,.quicknav")){ anchor = UNITS[i].el; top = r.top; break; }
+      }
+      if(window.scrollY < 40) anchor = null;
+    }
+    LANG = l;
+    var root = document.documentElement;
+    root.lang = l; root.dir = l==="he" ? "rtl" : "ltr";
+    UNITS.forEach(function(u){ if(u.attr) u.el.placeholder = u.v[LI()]; else u.el.innerHTML = u.v[LI()]; });
+    document.title = T("sub") + " LASCOM";
+    Object.keys(guides).forEach(function(id){
+      var g = guides[id], n = g.querySelector(".nolang"), ok = hasLang(id);
+      g.dir = ok ? root.dir : "rtl"; g.lang = ok ? l : "he";
+      if(n) n.remove();
+      if(!ok){ n = document.createElement("div"); n.className = "nolang"; n.dir = "ltr"; n.lang = l; n.textContent = T("notyet"); g.insertBefore(n, g.firstChild); }
+    });
+    document.querySelectorAll(".langs button").forEach(function(b){ b.setAttribute("aria-pressed", b.getAttribute("data-lang")===l); });
+    TOPICS = [];
+    renderGrid(document.getElementById("homeSearch").value);
+    document.querySelectorAll(".fieldsearch input").forEach(function(i){ if(i.value) { i.value = ""; i.dispatchEvent(new Event("input")); } });
+    if(anchor) window.scrollBy(0, anchor.getBoundingClientRect().top - top);
+  }
+  document.querySelectorAll(".langs button").forEach(function(b){
+    b.addEventListener("click", function(){
+      var l = b.getAttribute("data-lang");
+      setLang(l, true);
+      try{ window.localStorage.setItem("lascom-guides-lang", l); }catch(e){}
+      try{ history.replaceState(null, "", (l==="he" ? location.pathname : "?lang="+l) + location.hash); }catch(e){}
+    });
+  });
+  var m = /[?&]lang=(he|en|fr)\b/.exec(location.search), saved = null;
+  try{ saved = window.localStorage.getItem("lascom-guides-lang"); }catch(e){}
+  setLang(m ? m[1] : (saved || "he"), false);
 })();
 </script>
 </body></html>
